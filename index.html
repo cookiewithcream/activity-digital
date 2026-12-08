@@ -1,0 +1,3356 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hana Ahmed Elsherif</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cybersecurity student portfolio: Digital Forensics activities 1 to 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: sticky pill nav over a long single-page CV. Hero pairs the name with an "examiner record" card
+   that borrows the field/value format of the forensic reports; each activity then runs as a full reading column. */
+:root {
+  --bg: #f6f3fa;
+  --surface: #ffffff;
+  --surface-2: #ece6f5;
+  --ink: #1a1230;
+  --ink-2: #5a5073;
+  --line: #e0d9ec;
+  --accent: #c2185b;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbdbe9;
+  --code-bg: #150e26;
+  --code-fg: #ddd4f3;
+  --shadow: 0 1px 2px rgba(26,18,48,.05), 0 8px 24px rgba(26,18,48,.06);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0a1a; --surface: #181126; --surface-2: #221836; --ink: #f0ecfa; --ink-2: #b3a9cd;
+    --line: #33264d; --accent: #ff7ab8; --accent-ink: #2b0818; --accent-soft: #4a1c3a;
+    --code-bg: #0b0714; --code-fg: #ddd4f3;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f0a1a; --surface: #181126; --surface-2: #221836; --ink: #f0ecfa; --ink-2: #b3a9cd;
+  --line: #33264d; --accent: #ff7ab8; --accent-ink: #2b0818; --accent-soft: #4a1c3a;
+  --code-bg: #0b0714; --code-fg: #ddd4f3;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- header ---------- */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 1rem var(--font-display); white-space: nowrap; }
+.brand .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 .85rem var(--font-display); letter-spacing: .02em; }
+nav.pills { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+nav.pills::-webkit-scrollbar { display: none; }
+nav.pills a { color: var(--ink-2); text-decoration: none; font-size: .88rem; font-weight: 500; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+nav.pills a:hover { background: var(--surface-2); color: var(--ink); }
+nav.pills a.on { background: var(--ink); color: var(--bg); }
+.theme-btn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.theme-btn svg { width: 17px; height: 17px; }
+@media (max-width: 720px) { .brand span.n { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background:
+  radial-gradient(60% 80% at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 48px,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 100%;
+  background-color: var(--bg); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--bg)); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding-block: clamp(48px, 8vw, 104px); }
+.eyebrow { font: 500 .78rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+.hero h1 { font: 700 clamp(2.6rem, 7.2vw, 5.4rem)/.98 var(--font-display); letter-spacing: -.035em; margin: 18px 0 22px; text-wrap: balance; }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: var(--ink-2); max-width: 36em; margin: 0 0 30px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:hover { transform: translateY(-1px); }
+.record { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 22px 24px 8px; min-width: 0; }
+.record-head { display: flex; justify-content: space-between; align-items: center; font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.record-head i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 8px; }
+.record dl { margin: 0; }
+.record .row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.record .row:last-child { border-bottom: 0; }
+.record dt { font: 500 .74rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); padding-top: 3px; }
+.record dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.record .grad dd { color: var(--accent); font: 700 1.35rem var(--font-display); }
+@media (max-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 440px) { .record .row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* ---------- sections ---------- */
+section.block { padding-block: clamp(48px, 7vw, 88px); }
+.sec-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.sec-head h2 { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--font-display); letter-spacing: -.025em; margin: 0; }
+.sec-head p { margin: 0; color: var(--ink-2); max-width: 42em; }
+[id] { scroll-margin-top: 84px; }
+
+.edu { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); min-width: 0; }
+.card h3 { font: 600 1.35rem/1.25 var(--font-display); margin: 6px 0 4px; letter-spacing: -.01em; }
+.card .sub { color: var(--ink-2); margin: 0; }
+.label { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.edu .big { font: 700 clamp(2.6rem, 6vw, 3.6rem)/1 var(--font-display); color: var(--accent); letter-spacing: -.03em; margin-top: 10px; }
+@media (max-width: 760px) { .edu { grid-template-columns: minmax(0, 1fr); } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip { font: 500 .8rem var(--font-mono); padding: 6px 11px; border-radius: 8px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.chip.std { background: var(--accent-soft); border-color: transparent; color: var(--ink); }
+.tool-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .tool-groups { grid-template-columns: minmax(0, 1fr); } }
+
+.act-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.act-card { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); transition: transform .18s, border-color .18s; min-width: 0; }
+.act-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.act-card .n { font: 700 3rem/1 var(--font-display); color: var(--accent); letter-spacing: -.04em; }
+.act-card h3 { font: 600 1.25rem/1.3 var(--font-display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.act-card p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.act-card .chips { margin-top: auto; padding-top: 6px; }
+.act-card .go { font-weight: 600; font-size: .9rem; color: var(--accent); }
+@media (max-width: 760px) { .act-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- activity report ---------- */
+.activity { border-top: 1px solid var(--line); padding-block: clamp(48px, 7vw, 88px); }
+.activity:nth-of-type(even) { background: color-mix(in srgb, var(--surface-2) 45%, var(--bg)); }
+.act-head { margin-bottom: 28px; }
+.act-head .kick { display: inline-flex; align-items: center; gap: 10px; font: 500 .8rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.act-head .kick b { font: 700 .8rem var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 3px 9px; border-radius: 6px; letter-spacing: .08em; }
+.act-head h2 { font: 700 clamp(1.9rem, 4.6vw, 3.1rem)/1.08 var(--font-display); letter-spacing: -.03em; margin: 14px 0 0; text-wrap: balance; max-width: 22em; }
+.contents { margin: 0 0 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; }
+.contents summary { cursor: pointer; font: 600 .95rem var(--font-display); padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.contents summary::-webkit-details-marker { display: none; }
+.contents summary::after { content: "+"; font: 500 1.3rem var(--font-mono); color: var(--accent); }
+.contents[open] summary::after { content: "–"; }
+.contents ol { list-style: none; margin: 0; padding: 0 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; }
+.contents li a { display: block; padding: 6px 0; color: var(--ink-2); text-decoration: none; font-size: .92rem; border-bottom: 1px solid var(--line); }
+.contents li a:hover { color: var(--accent); }
+
+.report { min-width: 0; }
+.report > * { min-width: 0; }
+.report p, .report ul, .report ol { max-width: 74ch; }
+.report p { margin: 0 0 1em; }
+.report h2 { font: 700 1.7rem/1.2 var(--font-display); letter-spacing: -.02em; margin: 2.4em 0 .7em; padding-top: 1.1em; border-top: 1px solid var(--line); text-wrap: balance; }
+.report h3 { font: 600 1.22rem/1.3 var(--font-display); letter-spacing: -.01em; margin: 1.9em 0 .6em; }
+.report h4 { font: 600 1.05rem/1.35 var(--font-display); margin: 1.8em 0 .6em; color: var(--accent); }
+.report h3.kicker { font: 500 .78rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 1.6em 0 .6em; }
+.report ul, .report ol { padding-left: 1.3em; margin: 0 0 1.1em; }
+.report li { margin-bottom: .45em; padding-left: .2em; }
+.report li::marker { color: var(--accent); }
+.report strong { font-weight: 600; }
+.report .callout { max-width: none; background: var(--accent-soft); border-radius: 12px; padding: 14px 18px; font-weight: 500; }
+.report em { color: var(--ink-2); }
+.report blockquote { margin: 0; padding: 0; }
+.report a, .report p, .report li { overflow-wrap: anywhere; }
+.report li p:last-child { margin-bottom: 0; }
+.tag { display: inline-block; font: 500 .74rem var(--font-mono); padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); vertical-align: 1px; }
+.report span.id { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+
+.table-wrap { overflow-x: auto; margin: 1.2em 0 1.8em; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); min-width: 6.5rem; }
+.table-wrap thead th { background: var(--surface-2); font: 600 .78rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap tbody tr:hover td { background: color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+.table-wrap td:first-child { font-weight: 500; }
+
+.student-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 0 0 1.6em; box-shadow: var(--shadow); }
+.student-line strong { font: 600 1.1rem var(--font-display); }
+.student-line .sid { font: 500 .9rem var(--font-mono); color: var(--ink-2); }
+figure { margin: 1.6em 0 2em; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: zoom-in; }
+figcaption { font-size: .85rem; color: var(--ink-2); margin-top: 10px; }
+pre.code { background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font: 400 .84rem/1.65 var(--font-mono); margin: 1.2em 0 1.6em; max-width: 100%; }
+pre.code code { font: inherit; white-space: pre; }
+
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(10,6,18,.86); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px; color: var(--ink-2); font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; }
+footer strong { color: var(--ink); font-family: var(--font-display); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="mark">HE</span><span class="n">Hana Ahmed Elsherif</span></a>
+    <nav class="pills" aria-label="Sections">
+      <a href="#education" data-spy="education">Education</a>
+      <a href="#toolkit" data-spy="toolkit">Toolkit</a>
+      <a href="#act-1" data-spy="act-1">Activity 1</a>
+      <a href="#act-2" data-spy="act-2">Activity 2</a>
+      <a href="#act-3" data-spy="act-3">Activity 3</a>
+      <a href="#act-4" data-spy="act-4">Activity 4</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Cybersecurity · Digital Forensics</span>
+        <h1>Hana Ahmed Elsherif</h1>
+        <p class="lede">Cybersecurity student at the <strong>Faculty of Artificial Intelligence</strong>, Egyptian Russian University (ERU), Cairo. Expected graduation <strong>2027</strong>.</p>
+        <div class="cta">
+          <a class="btn primary" href="#activities">View my activities</a>
+          <a class="btn" href="#education">Education</a>
+        </div>
+      </div>
+      <aside class="record" aria-label="Student record">
+        <div class="record-head"><span><i></i>Student record</span><span>Digital Forensics</span></div>
+        <dl>
+          <div class="row"><dt>Name</dt><dd>Hana Ahmed Elsherif</dd></div>
+          <div class="row"><dt>Faculty</dt><dd>Faculty of Artificial Intelligence</dd></div>
+          <div class="row"><dt>Department</dt><dd>Cybersecurity Department</dd></div>
+          <div class="row"><dt>Institution</dt><dd>Egyptian Russian University (ERU), Cairo</dd></div>
+          <div class="row"><dt>Course</dt><dd>Digital Forensics</dd></div>
+          <div class="row grad"><dt>Expected graduation</dt><dd>2027</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head"><h2>Education</h2></div>
+      <div class="edu">
+        <div class="card">
+          <span class="label">Egyptian Russian University (ERU), Cairo</span>
+          <h3>Faculty of Artificial Intelligence</h3>
+          <p class="sub">Cybersecurity Department</p>
+          <p class="sub" style="margin-top:14px">Coursework shown on this page: <strong>Digital Forensics</strong>, Activities 1 to 4, instructor Dr Ali Allam.</p>
+        </div>
+        <div class="card">
+          <span class="label">Expected graduation</span>
+          <div class="big">2027</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="toolkit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Toolkit</h2><p>Tools and standards used across the four activities.</p></div>
+      <div class="tool-groups">
+        <div class="card"><span class="label">Tools</span>
+          <ul class="chips" style="margin-top:14px">
+            <li class="chip">Autopsy 4.23.1</li><li class="chip">The Sleuth Kit</li><li class="chip">PowerShell</li><li class="chip">7-Zip</li>
+            <li class="chip">dd</li><li class="chip">cmp</li><li class="chip">sha256sum</li><li class="chip">debugfs</li><li class="chip">MD5 / SHA-256 hashing</li>
+          </ul></div>
+        <div class="card"><span class="label">Standards and frameworks</span>
+          <ul class="chips" style="margin-top:14px">
+            <li class="chip std">NICE Framework</li><li class="chip std">NIST SP 800-181 Rev. 1</li><li class="chip std">NIST SP 800-86</li>
+            <li class="chip std">NIST SP 800-88 Rev. 2</li><li class="chip std">ISO/IEC 27037</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="activities" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Digital Forensics activities</h2><p>Four reports from the Digital Forensics course. Each one opens in full below.</p></div>
+      <div class="act-grid">
+        <a class="act-card" href="#act-1"><span class="n">01</span><h3>Digital Forensics Workforce Analysis Based on NICE</h3>
+          <p>Maps NICE Framework work roles to tasks, knowledge and skills, then analyses competency gaps for an entry-level forensic professional.</p>
+          <ul class="chips"><li class="chip">NICE Framework</li><li class="chip">TKS mapping</li><li class="chip">Gap analysis</li></ul><span class="go">Read the report →</span></a>
+        <a class="act-card" href="#act-2"><span class="n">02</span><h3>Digital Forensics Laboratory Instruction</h3>
+          <p>Disk and file system forensics with Autopsy on an ext3 Ubuntu 8.10 USB image: case setup, ingest, deleted files, metadata, timeline, hashing and reporting.</p>
+          <ul class="chips"><li class="chip">Autopsy</li><li class="chip">E01 images</li><li class="chip">Timeline</li></ul><span class="go">Read the report →</span></a>
+        <a class="act-card" href="#act-3"><span class="n">03</span><h3>Digital Forensic Investigation of Advertisements Displayed in 6th of October District</h3>
+          <p>A source-based investigation of the explicit footage shown on a roadside advertising screen on 29 October 2026, with an evidence plan and five hypotheses.</p>
+          <ul class="chips"><li class="chip">11 sources</li><li class="chip">Chain of custody</li><li class="chip">H1 to H5</li></ul><span class="go">Read the report →</span></a>
+        <a class="act-card" href="#act-4"><span class="n">04</span><h3>Storage Media Sanitization Based on NIST SP 800-88</h3>
+          <p>Compares Clear, Purge and Destroy under NIST SP 800-88 Rev. 2 and verifies a Clear on a 64 MiB test disk image.</p>
+          <ul class="chips"><li class="chip">Clear · Purge · Destroy</li><li class="chip">dd</li><li class="chip">SHA-256</li></ul><span class="go">Read the report →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="activity" id="act-1">
+    <div class="wrap">
+      <div class="act-head"><span class="kick"><b>Activity 1</b>Digital Forensics</span><h2>Digital Forensics Workforce Analysis Based on NICE</h2></div>
+      <details class="contents"><summary>Contents</summary><ol><li><a href="#a1-introduction">1. Introduction</a></li><li><a href="#a1-overview-of-the-nice-workforce-framework">2. Overview of the NICE Workforce Framework</a></li><li><a href="#a1-identification-of-relevant-work-roles">3. Identification of Relevant Work Roles</a></li><li><a href="#a1-knowledge-skills-and-tasks-analysis">4. Knowledge, Skills, and Tasks Analysis</a></li><li><a href="#a1-competency-mapping-matrix">5. Competency Mapping Matrix</a></li><li><a href="#a1-professional-competency-gap-analysis">6. Professional Competency Gap Analysis</a></li><li><a href="#a1-conclusions-and-recommendations">7. Conclusions and Recommendations</a></li><li><a href="#a1-references">8. References</a></li></ol></details>
+      <article class="report"><div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Field</th>
+<th>Details</th>
+</tr>
+
+
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>Faculty</td>
+<td>Faculty of Artificial Intelligence</td>
+</tr><tr>
+<td>Department</td>
+<td>Cybersecurity Department</td>
+</tr><tr>
+<td>Course</td>
+<td>Digital Forensics</td>
+</tr><tr>
+<td>Activity</td>
+<td>Activity 1: Digital Forensics Workforce – NICE Framework</td>
+</tr><tr>
+<td>Student name</td>
+<td>Hana ahmed elsherif</td>
+</tr><tr>
+<td>Student ID</td>
+<td>245032</td>
+</tr><tr>
+<td>Instructor</td>
+<td>Dr ali allam</td>
+</tr><tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a1-introduction">1. Introduction</h2>
+<p>This report identifies the Digital Forensics work roles in the NICE Workforce Framework for Cybersecurity and maps their Task, Knowledge and Skill (TKS) statements to the daily duties of a forensic investigator. It then evaluates which competencies an entry-level professional needs and where the gaps and training needs lie.</p>
+<p>The analysis follows the handbook's five tasks. First, the structure of the framework was studied. Second, three work roles were selected and verified against the official catalogue, because not every investigation-related role is a forensics role. Third, real TKS statements were extracted by ID. Fourth, a competency mapping matrix was built. Fifth, a gap analysis was carried out.</p>
+<p>All statement IDs quoted (for example <span class="id">T1199</span> or <span class="id">K1055</span>) are the official identifiers, so every claim can be checked against the framework.</p>
+<h2 id="a1-overview-of-the-nice-workforce-framework">2. Overview of the NICE Workforce Framework</h2>
+<p>The NICE Workforce Framework for Cybersecurity, maintained by the National Institute of Standards and Technology (NIST), gives employers, educators and learners a common language for describing cybersecurity work and the capabilities it needs. The model is defined in NIST SP 800-181 Rev. 1, while its content (roles, competency areas and statements) is published separately as versioned "components" so it can be updated without rewriting the publication.</p>
+<h3 id="a1-structure-and-classification-method">2.1 Structure and classification method</h3>
+<p>The framework describes work from the bottom up. Small, reusable statements of Tasks, Knowledge and Skills are grouped into Work Roles and Competency Areas, and Work Roles are grouped into categories.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Component</th>
+<th>What it represents</th>
+<th>How it is identified</th>
+</tr>
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>Work Role Category</td>
+<td>A high-level grouping of related roles. Version 2.0.0 has five: Oversight and Governance, Design and Development, Implementation and Operation, Protection and Defense, Investigation.</td>
+<td>Two-letter code, e.g. IN, PD</td>
+</tr><tr>
+<td>Work Role</td>
+<td>A job function, defined by the set of TKS statements a person in that role performs or needs.</td>
+<td>Category code + WRL + number, e.g. <span class="id">PD-WRL-002</span></td>
+</tr><tr>
+<td>Competency Area</td>
+<td>A cluster of related Knowledge and Skill statements for one domain. It can add to or span several roles and does not duplicate a role.</td>
+<td>NF-COM-nnn</td>
+</tr><tr>
+<td>Task (T)</td>
+<td>A unit of work that is performed, e.g. "Process digital evidence".</td>
+<td>T + number</td>
+</tr><tr>
+<td>Knowledge (K)</td>
+<td>Something a person must understand, e.g. "Knowledge of chain of custody policies and procedures".</td>
+<td>K + number</td>
+</tr><tr>
+<td>Skill (S)</td>
+<td>The capability to apply knowledge in practice, e.g. "Skill in collecting digital evidence".</td>
+<td>S + number</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because statements are modular, one statement can appear in several roles. This overlap is by design, and it is useful here: statements shared by all forensic roles show the common core of the profession (see Section 4.4).</p>
+<h3 id="a1-version-used">2.2 Version used</h3>
+<ul>
+<li><blockquote>
+<p>Version 2.0.0 (March 2025) contains 5 categories, 41 work roles, 11 competency areas and 2,111 TKS statements (942 tasks, 631 knowledge, 538 skills).</p>
+</blockquote></li>
+<li><blockquote>
+<p>The NIST change log lists version 2.2.0 (28 April 2026) as the latest release. It includes a comprehensive revision of the Cybercrime Investigation role (<span class="id">IN-WRL-001</span>), including how its tasks align to knowledge and skills.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Note on this report:</strong> The three work-role pages used below label their data as version 2.0.0 when read on 27 November 2026. The Cybercrime Investigation statement list may therefore differ slightly from the v2.2.0 release, and should be rechecked against the current NICCS page before submission.</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-parts-of-the-framework-relevant-to-digital-forensics">2.3 Parts of the framework relevant to Digital Forensics</h3>
+<p>Forensic work appears in two categories. Investigation (IN) holds roles centred on crimes and evidence, and Protection and Defense (PD) holds roles that analyse incidents to defend systems. The role literally named Digital Forensics sits in Protection and Defense, which is a reminder that the name of a role and its category must both be checked.</p>
+<h2 id="a1-identification-of-relevant-work-roles">3. Identification of Relevant Work Roles</h2>
+<p>Three work roles were selected after checking each role's description and statement list on the official NICCS catalogue. They cover the full forensic path: examining digital evidence, acquiring and preserving it, and using it in an investigation of a crime.</p>
+<h3 id="a1-digital-forensics-pd-wrl-002">3.1 Digital Forensics (PD-WRL-002)</h3>
+<ul>
+<li><blockquote>
+<p><strong>Category:</strong> Protection and Defense.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Description (verified):</strong> Analyses digital evidence from computer security incidents to produce information that supports vulnerability mitigation for systems and networks.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Main responsibilities:</strong> Setting up a forensic workstation, preparing media for imaging, processing forensic images, performing timeline and Windows registry analysis, tracking media in databases, and advising law enforcement as a technical expert.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Relevance:</strong> This is the core examiner role. It is the role whose stated purpose is analysing evidence from security incidents, and it is the only one of the three that lists setting up a forensic workstation (<span class="id">T1051</span>).</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-digital-evidence-analysis-in-wrl-002">3.2 Digital Evidence Analysis (IN-WRL-002)</h3>
+<ul>
+<li><blockquote>
+<p><strong>Category:</strong> Investigation.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Description (verified):</strong> Identifies, collects, examines and preserves digital evidence using controlled and documented analytical and investigative techniques. This role was updated in version 2.0.0.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Main responsibilities:</strong> Forensically sound image collection and duplication, live and dead-box acquisition, recovering deleted or overwritten files, detecting concealed data, checking that chain-of-custody processes would meet evidence rules, preparing findings and technical material for legal proceedings, and managing forensic laboratory accreditation.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Relevance:</strong> It is the evidence-handling specialist. It places the strongest emphasis on acquisition, integrity and legal admissibility, which the handbook lists as key competencies.</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-cybercrime-investigation-in-wrl-001">3.3 Cybercrime Investigation (IN-WRL-001)</h3>
+<ul>
+<li><blockquote>
+<p><strong>Category:</strong> Investigation.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Description (verified):</strong> Investigates cyberspace intrusion incidents and crimes, using a full range of investigative tools and processes.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Main responsibilities:</strong> Investigating suspicious activity and alleged digital crimes, interviewing victims and witnesses, identifying the elements of proof of a cybersecurity crime, identifying responsible parties, preserving digital evidence, preparing investigative reports and advising trial counsel.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Relevance:</strong> Digital forensics is one stage of a wider investigation. This role shows how forensic findings are combined with interviews, legal analysis and attribution, which is the perspective of Activity 3 of the handbook.</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-roles-considered-and-not-selected">3.4 Roles considered and not selected</h3>
+<p>The handbook warns against assuming that every investigation-related role is a forensics role. The following roles were checked and excluded as primary forensic roles.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Role (ID)</th>
+<th>Why it was not selected</th>
+</tr>
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>Incident Response (<span class="id">PD-WRL-003</span>)</td>
+<td>Focuses on investigating and responding to network incidents. It uses forensic outputs but its main purpose is responding to incidents, not analysing evidence.</td>
+</tr><tr>
+<td>Insider Threat Analysis (<span class="id">PD-WRL-005</span>)</td>
+<td>Assesses insider threat activity. It shares a few evidence statements, such as <span class="id">T1510</span> Preserve digital evidence, but the main purpose is threat assessment.</td>
+</tr><tr>
+<td>Defensive Cybersecurity (<span class="id">PD-WRL-001</span>)</td>
+<td>Analyses data from defence tools. It shares only isolated skills, such as <span class="id">S0156</span> packet-level analysis.</td>
+</tr><tr>
+<td>Technology Research and Development (<span class="id">DD-WRL-008</span>)</td>
+<td>Researches vulnerabilities in technology. It lists forensic knowledge such as <span class="id">K0809</span>, but as supporting knowledge only.</td>
+</tr><tr>
+<td>Cybersecurity Legal Advice (<span class="id">OG-WRL-006</span>) and Cybersecurity Instruction (<span class="id">OG-WRL-005</span>)</td>
+<td>Legal and teaching roles that list forensic knowledge (<span class="id">K0696</span>, <span class="id">K1055</span>) without performing forensic work.</td>
+</tr><tr>
+<td>Cyberspace Operations (<span class="id">CE-WRL-001</span>)</td>
+<td>Belonged to the Cyberspace Effects category, which was removed in version 2.0.0. It still appears in some cross-references.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a1-knowledge-skills-and-tasks-analysis">4. Knowledge, Skills, and Tasks Analysis</h2>
+<p>Each role in the catalogue lists far more statements than can be discussed in one report. For each role, the tables below give the statements most relevant to digital forensic investigation, copied by ID and wording from the NICCS role pages (verified). The handbook's illustrative examples (evidence acquisition, forensic examination, data analysis, technical reporting) were replaced by these actual statements.</p>
+<h3 id="a1-digital-forensics-pd-wrl-002-1">4.1 Digital Forensics (PD-WRL-002)</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>ID</th>
+<th>Statement</th>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>K</td>
+<td><span class="id">K1055</span></td>
+<td>Knowledge of digital forensics principles and practices</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K1092</span></td>
+<td>Knowledge of digital forensics tools and techniques</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0853</span></td>
+<td>Knowledge of forensics lab design principles and practices</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0794</span></td>
+<td>Knowledge of file system implementation principles and practices</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0852</span></td>
+<td>Knowledge of anti-forensics tools and techniques</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0603</span></td>
+<td>Skill in identifying forensics data in diverse media</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0604</span></td>
+<td>Skill in extracting forensics data in diverse media</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0653</span></td>
+<td>Skill in creating digital evidence copies</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0612</span></td>
+<td>Skill in performing digital forensics analysis</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0652</span></td>
+<td>Skill in performing bit-level analysis</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1051</span></td>
+<td>Set up a forensic workstation</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1282</span></td>
+<td>Prepare digital media for imaging</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1486</span></td>
+<td>Process forensic images</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T0173</span></td>
+<td>Perform timeline analysis</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T0397</span></td>
+<td>Perform Windows registry analysis</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1372</span></td>
+<td>Advise law enforcement personnel as technical expert</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a1-digital-evidence-analysis-in-wrl-002-1">4.2 Digital Evidence Analysis (IN-WRL-002)</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>ID</th>
+<th>Statement</th>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>K</td>
+<td><span class="id">K0850</span></td>
+<td>Knowledge of data carving tools and techniques</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K1147</span></td>
+<td>Knowledge of data integrity principles and practices</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0802</span></td>
+<td>Knowledge of chain of custody policies and procedures</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K1283</span></td>
+<td>Knowledge of court exhibit processes</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K1284</span></td>
+<td>Knowledge of testing and calibration in laboratory environment</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0589</span></td>
+<td>Skill in preserving digital evidence integrity</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0935</span></td>
+<td>Skill in live acquisition</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0936</span></td>
+<td>Skill in deadbox acquisition</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0860</span></td>
+<td>Skill in performing file system forensic analysis</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0834</span></td>
+<td>Skill in developing technical reports</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1120</span></td>
+<td>Create forensically sound duplicates of evidence</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1256</span></td>
+<td>Perform forensically sound image collection</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T2021</span></td>
+<td>Recover deleted or overwritten data files</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1516</span></td>
+<td>Detect concealed data</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1175</span></td>
+<td>Determine if digital media chain or custody processes meet Federal Rules of Evidence requirements</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1159</span></td>
+<td>Create technical summary of findings reports</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a1-cybercrime-investigation-in-wrl-001-1">4.3 Cybercrime Investigation (IN-WRL-001)</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>ID</th>
+<th>Statement</th>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>K</td>
+<td><span class="id">K0676</span></td>
+<td>Knowledge of cybersecurity laws and regulations</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0800</span></td>
+<td>Knowledge of evidence admissibility laws and regulations</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0802</span></td>
+<td>Knowledge of chain of custody policies and procedures</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K0833</span></td>
+<td>Knowledge of cyberattack actor characteristics</td>
+</tr><tr>
+<td>K</td>
+<td><span class="id">K1079</span></td>
+<td>Knowledge of web application security risks</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0471</span></td>
+<td>Skill in examining digital media</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0477</span></td>
+<td>Skill in identifying anomalous activity</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0848</span></td>
+<td>Skill in performing behavioral analysis</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0863</span></td>
+<td>Skill in performing incident analysis</td>
+</tr><tr>
+<td>S</td>
+<td><span class="id">S0609</span></td>
+<td>Skill in transporting digital evidence</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1137</span></td>
+<td>Investigate suspicious activity and alleged digital crimes</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1200</span></td>
+<td>Identify elements of proof of cybersecurity crimes</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1526</span></td>
+<td>Identify responsible parties for intrusions and other crimes</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1510</span></td>
+<td>Preserve digital evidence</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1094</span></td>
+<td>Conduct victim and witness interviews</td>
+</tr><tr>
+<td>T</td>
+<td><span class="id">T1600</span></td>
+<td>Prepare investigative reports</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a1-common-core-across-all-three-roles">4.4 Common core across all three roles</h3>
+<p>Comparing the full statement lists of the three roles (verified) shows a set of statements that appear in every one of them. These form the common core of forensic work, whatever the job title.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>Shared by all three roles</th>
+</tr>
+
+
+
+</thead>
+<tbody><tr>
+<td>Tasks</td>
+<td><span class="id">T1199</span> Identify digital evidence for analysis; <span class="id">T1324</span> Process digital evidence; <span class="id">T1325</span> Document digital evidence; <span class="id">T1191</span> Determine relevance of recovered data; <span class="id">T1090</span> Determine best methods for identifying the perpetrator(s) of a network intrusion</td>
+</tr><tr>
+<td>Knowledge</td>
+<td><span class="id">K0795</span> evidence seizure and <span class="id">K0796</span> preservation policies and procedures; <span class="id">K0802</span> chain of custody policies and procedures and <span class="id">K1115</span> chain of custody (CoC) processes; <span class="id">K0800</span> evidence admissibility laws and regulations; <span class="id">K1151</span> to <span class="id">K1155</span> digital evidence cataloging, extraction, handling, packaging and preservation; <span class="id">K0804</span> persistent data principles and practices</td>
+</tr><tr>
+<td>Skills</td>
+<td><span class="id">S0607</span> collecting, <span class="id">S0608</span> processing, <span class="id">S0589</span> preserving the integrity of, and <span class="id">S0856</span> analysing digital evidence; <span class="id">S0854</span> data analysis; <span class="id">S0866</span> log file analysis; <span class="id">S0651</span> malware analysis</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pattern is clear. Whatever the role, the shared competencies are about handling evidence correctly (identify, collect, process, document, preserve) and about showing that it can be trusted (chain of custody, integrity, admissibility). Role-specific statements then add depth: lab and imaging detail in Digital Forensics, acquisition and court processes in Digital Evidence Analysis, and legal, behavioural and attribution work in Cybercrime Investigation.</p>
+<h2 id="a1-competency-mapping-matrix">5. Competency Mapping Matrix</h2>
+<h3 id="a1-kst-competency-mapping-matrix">5.1 KST competency mapping matrix</h3>
+<p>The matrix links each selected work role to the statements analysed in Section 4 (IDs refer to the tables there) and to the practical forensic duties they support.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Work Role</th>
+<th>Knowledge</th>
+<th>Skills</th>
+<th>Tasks</th>
+<th>Practical responsibility</th>
+</tr>
+
+
+
+</thead>
+<tbody><tr>
+<td>Digital Forensics (<span class="id">PD-WRL-002</span>)</td>
+<td><span class="id">K1055</span>, <span class="id">K1092</span>, <span class="id">K0853</span>, <span class="id">K0794</span>, <span class="id">K0852</span></td>
+<td><span class="id">S0603</span>, <span class="id">S0604</span>, <span class="id">S0653</span>, <span class="id">S0612</span>, <span class="id">S0652</span></td>
+<td><span class="id">T1051</span>, <span class="id">T1282</span>, <span class="id">T1486</span>, <span class="id">T0173</span>, <span class="id">T0397</span>, <span class="id">T1372</span></td>
+<td>Run the forensic workstation, image and examine media, analyse artefacts and timelines, and advise law enforcement</td>
+</tr><tr>
+<td>Digital Evidence Analysis (<span class="id">IN-WRL-002</span>)</td>
+<td><span class="id">K0850</span>, <span class="id">K1147</span>, <span class="id">K0802</span>, <span class="id">K1283</span>, <span class="id">K1284</span></td>
+<td><span class="id">S0589</span>, <span class="id">S0935</span>, <span class="id">S0936</span>, <span class="id">S0860</span>, <span class="id">S0834</span></td>
+<td><span class="id">T1120</span>, <span class="id">T1256</span>, <span class="id">T2021</span>, <span class="id">T1516</span>, <span class="id">T1175</span>, <span class="id">T1159</span></td>
+<td>Acquire evidence live or from powered-off systems, recover deleted and hidden data, prove integrity and custody, summarise findings</td>
+</tr><tr>
+<td>Cybercrime Investigation (<span class="id">IN-WRL-001</span>)</td>
+<td><span class="id">K0676</span>, <span class="id">K0800</span>, <span class="id">K0802</span>, <span class="id">K0833</span>, <span class="id">K1079</span></td>
+<td><span class="id">S0471</span>, <span class="id">S0477</span>, <span class="id">S0848</span>, <span class="id">S0863</span>, <span class="id">S0609</span></td>
+<td><span class="id">T1137</span>, <span class="id">T1200</span>, <span class="id">T1526</span>, <span class="id">T1510</span>, <span class="id">T1094</span>, <span class="id">T1600</span></td>
+<td>Lead the investigation, establish elements of proof and responsible parties, preserve evidence, report to prosecutors or management</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a1-professional-responsibilities-mapping-table">5.2 Professional responsibilities mapping table</h3>
+<p>This table views the same content by stage of a forensic investigation, showing which role carries each responsibility and which statements support it.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Investigation stage</th>
+<th>Practical responsibility</th>
+<th>Roles involved</th>
+<th>Supporting TKS</th>
+</tr>
+
+
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>1. Identify and scope</td>
+<td>Decide which devices and data may hold evidence without altering them</td>
+<td>All three</td>
+<td><span class="id">T1199</span>, <span class="id">K0795</span>, <span class="id">S0607</span></td>
+</tr><tr>
+<td>2. Prepare lab and media</td>
+<td>Set up the workstation, prepare media for imaging, keep tools current</td>
+<td>Digital Forensics</td>
+<td><span class="id">T1051</span>, <span class="id">T1282</span>, <span class="id">K0853</span>, <span class="id">K0854</span></td>
+</tr><tr>
+<td>3. Acquire</td>
+<td>Create forensically sound images and duplicates, live or dead-box</td>
+<td>Digital Evidence Analysis, Digital Forensics</td>
+<td><span class="id">T1120</span>, <span class="id">T1256</span>, <span class="id">K1163</span>, <span class="id">S0653</span>, <span class="id">S0935</span>, <span class="id">S0936</span></td>
+</tr><tr>
+<td>4. Preserve and document custody</td>
+<td>Record original condition, protect integrity, maintain chain of custody</td>
+<td>All three</td>
+<td><span class="id">T1510</span>, <span class="id">T1542</span>, <span class="id">T1175</span>, <span class="id">K0802</span>, <span class="id">K1115</span>, <span class="id">S0589</span></td>
+</tr><tr>
+<td>5. Examine and analyse</td>
+<td>Analyse file systems, registry, timelines, deleted and concealed data</td>
+<td>Digital Forensics, Digital Evidence Analysis</td>
+<td><span class="id">T0173</span>, <span class="id">T0397</span>, <span class="id">T2021</span>, <span class="id">T1516</span>, <span class="id">K0794</span>, <span class="id">K0850</span>, <span class="id">S0612</span>, <span class="id">S0860</span></td>
+</tr><tr>
+<td>6. Investigate and attribute</td>
+<td>Establish proof of the offence and identify those responsible</td>
+<td>Cybercrime Investigation</td>
+<td><span class="id">T1137</span>, <span class="id">T1200</span>, <span class="id">T1526</span>, <span class="id">S0848</span>, <span class="id">S0863</span></td>
+</tr><tr>
+<td>7. Report and support legal action</td>
+<td>Write findings, advise counsel and law enforcement, prepare court material</td>
+<td>All three</td>
+<td><span class="id">T1159</span>, <span class="id">T1600</span>, <span class="id">T1372</span>, <span class="id">T1477</span>, <span class="id">T2025</span>, <span class="id">K1283</span>, <span class="id">S0834</span></td>
+</tr><tr>
+<td>8. Manage the laboratory</td>
+<td>Calibrate and test equipment, manage accreditation</td>
+<td>Digital Evidence Analysis, Digital Forensics</td>
+<td><span class="id">T2027</span>, <span class="id">T1051</span>, <span class="id">K0853</span>, <span class="id">K1284</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a1-professional-competency-gap-analysis">6. Professional Competency Gap Analysis</h2>
+<p>This section answers the four questions of Task 5. The statement IDs come from the verified role pages. The judgements about priorities and gaps are the author's analysis.</p>
+<h3 id="a1-essential-competencies-for-an-entry-level-professional">6.1 Essential competencies for an entry-level professional</h3>
+<p>The common core in Section 4.4 is the minimum: identifying, collecting, processing, documenting and preserving evidence (<span class="id">T1199</span>, <span class="id">T1324</span>, <span class="id">T1325</span>; <span class="id">S0607</span>, <span class="id">S0608</span>, <span class="id">S0589</span>), with knowledge of seizure, preservation and chain of custody (<span class="id">K0795</span>, <span class="id">K0796</span>, <span class="id">K0802</span>). Three foundations sit under it in the role lists: operating systems and file systems (<span class="id">K0744</span>, <span class="id">K0794</span>, <span class="id">K0923</span>), computer networking (<span class="id">K0674</span>) and hashing for integrity (<span class="id">S0622</span>). An entry-level examiner also needs clear technical reporting (<span class="id">S0834</span>), because findings are only useful if others can follow and challenge them.</p>
+<h3 id="a1-skills-that-need-practical-laboratory-experience">6.2 Skills that need practical laboratory experience</h3>
+<p>These cannot be learned from reading alone, because they depend on handling real tools, media and unexpected results:</p>
+<ul>
+<li><blockquote>
+<p>Creating digital evidence copies and bit-level analysis (<span class="id">S0653</span>, <span class="id">S0652</span>), including preparing media for imaging (<span class="id">T1282</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p>Live and dead-box acquisition (<span class="id">S0935</span>, <span class="id">S0936</span>) and forensically sound image collection (<span class="id">T1256</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p>File system, registry and timeline analysis (<span class="id">S0860</span>, <span class="id">T0397</span>, <span class="id">T0173</span>) and recovering deleted or concealed data (<span class="id">T2021</span>, <span class="id">T1516</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p>Memory dump and volatile data analysis (<span class="id">S0599</span>, <span class="id">S0624</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p>Setting up and validating a forensic workstation (<span class="id">T1051</span>).</p>
+</blockquote></li>
+</ul>
+<p>Activities 2 and 3 of the handbook give this practice with Autopsy, FTK Imager, The Sleuth Kit, Volatility and Wireshark.</p>
+<h3 id="a1-competencies-tied-to-evidence-integrity-and-legal-admissibility">6.3 Competencies tied to evidence integrity and legal admissibility</h3>
+<ul>
+<li><blockquote>
+<p><strong>Knowledge:</strong> evidence admissibility laws (<span class="id">K0800</span>), chain of custody (<span class="id">K0802</span>, <span class="id">K1115</span>), data integrity (<span class="id">K1147</span>), court exhibit processes (<span class="id">K1283</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Skills:</strong> preserving evidence integrity (<span class="id">S0589</span>), storing and transporting evidence (<span class="id">S0605</span>, <span class="id">S0609</span>), one-way hash functions (<span class="id">S0622</span>).</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Tasks:</strong> documenting the original condition of evidence (<span class="id">T1542</span>), documenting digital evidence (<span class="id">T1325</span>), and determining whether custody processes meet evidence-rule requirements (<span class="id">T1175</span>).</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-gap-assessment-and-development-needs">6.4 Gap assessment and development needs</h3>
+<p>The levels below describe a typical undergraduate cybersecurity programme and should be adjusted to the student's own transcript and lab record.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th>Competency (TKS)</th>
+<th>Typical level after coursework</th>
+<th>Gap</th>
+<th>Recommended action</th>
+</tr>
+
+
+
+
+
+
+</thead>
+<tbody><tr>
+<td>Evidence handling and chain of custody (<span class="id">K0802</span>, <span class="id">K1115</span>, <span class="id">S0589</span>)</td>
+<td>Conceptual</td>
+<td>Applying the procedure with full documentation</td>
+<td>Complete chain-of-custody forms and hash records in every lab, and have a peer review them</td>
+</tr><tr>
+<td>Acquisition and imaging (<span class="id">S0653</span>, <span class="id">S0935</span>, <span class="id">S0936</span>, <span class="id">T1256</span>)</td>
+<td>Basic use of FTK Imager</td>
+<td>Live acquisition, write-blocking, encrypted drives</td>
+<td>Repeat acquisitions on approved test media with different tools and compare hashes</td>
+</tr><tr>
+<td>File system and artefact analysis (<span class="id">S0860</span>, <span class="id">T0397</span>, <span class="id">T0173</span>)</td>
+<td>Introductory</td>
+<td>Depth on NTFS, registry, timelines</td>
+<td>Practise with Autopsy, The Sleuth Kit and Eric Zimmerman's tools on public sample images</td>
+</tr><tr>
+<td>Memory and volatile data (<span class="id">S0599</span>, <span class="id">S0624</span>)</td>
+<td>Limited</td>
+<td>Memory forensics workflow</td>
+<td>Work through Volatility-based labs</td>
+</tr><tr>
+<td>Law and expert testimony (<span class="id">K0800</span>, <span class="id">K1283</span>, <span class="id">T1477</span>, <span class="id">T2025</span>)</td>
+<td>Weak</td>
+<td>Local legal framework and court practice</td>
+<td>Study Egyptian cybercrime and data-protection legislation (for example Law No. 175 of 2018 and Law No. 151 of 2020; confirm current texts) and attend a mock hearing</td>
+</tr><tr>
+<td>Technical reporting (<span class="id">S0834</span>, <span class="id">T1159</span>, <span class="id">T1600</span>)</td>
+<td>Moderate</td>
+<td>Separating facts, assumptions and conclusions</td>
+<td>Apply the handbook's source-reliability and evidence-gap approach in every report</td>
+</tr>
+</tbody>
+</table></div>
+<p>Training and certifications that map to these gaps are:</p>
+<ul>
+<li><blockquote>
+<p>Foundations: CompTIA Security+ for general security knowledge.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Forensic practitioner certifications: GIAC Certified Forensic Examiner (GCFE) and Certified Forensic Analyst (GCFA), OpenText EnCase Certified Examiner (EnCE) and EC-Council CHFI. Check each provider for current requirements and cost.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Practice: DFIR-focused labs and challenges on platforms such as TryHackMe and CyberDefenders, plus the authorised datasets provided for the handbook labs.</p>
+</blockquote></li>
+</ul>
+<h2 id="a1-conclusions-and-recommendations">7. Conclusions and Recommendations</h2>
+<h3 id="a1-conclusions">7.1 Conclusions</h3>
+<ul>
+<li><blockquote>
+<p>The NICE Framework describes forensic work through three work roles in two categories: Digital Forensics (<span class="id">PD-WRL-002</span>) in Protection and Defense, and Digital Evidence Analysis (<span class="id">IN-WRL-002</span>) and Cybercrime Investigation (<span class="id">IN-WRL-001</span>) in Investigation.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Roles that only mention forensic knowledge, such as Cybersecurity Legal Advice or Technology Research and Development, are not forensic roles, so the role name, category and task list all had to be checked.</p>
+</blockquote></li>
+<li><blockquote>
+<p>The three roles share a common core of evidence-handling and integrity statements (Section 4.4). Their differences lie in lab and imaging depth, acquisition and court processes, and legal and attribution work.</p>
+</blockquote></li>
+<li><blockquote>
+<p>The competencies that most need hands-on practice are acquisition, file system and memory analysis. The ones that most affect admissibility are chain of custody, integrity and documentation.</p>
+</blockquote></li>
+</ul>
+<h3 id="a1-recommendations">7.2 Recommendations</h3>
+<ol type="1">
+<li><blockquote>
+<p>Treat the common core as the first learning target and prove it in the labs, with hash values and custody records for every item.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Use the Activity 2 and 3 labs to build the lab-dependent skills in Section 6.2, and keep screenshots and command logs as portfolio evidence.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Close the legal gap early by studying evidence rules and local cybercrime law, since these are weakest in a technical curriculum.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Choose one forensic certification path (for example GCFE or EnCE) after completing the core labs, and check the provider's current requirements.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Recheck the Cybercrime Investigation statements against the latest NICE release before final submission, because that role was revised in version 2.2.0.</p>
+</blockquote></li>
+</ol>
+<h3 id="a1-limitations">7.3 Limitations</h3>
+<p>Only the statements most relevant to forensic work were analysed from each role, not every statement. The gap analysis rests on an assumed typical curriculum, and the framework describes work in the United States context, so job titles and legal requirements in Egypt may differ.</p>
+<h2 id="a1-references">8. References</h2>
+<p>All web pages were accessed on 27 November 2026.</p>
+<ol type="1">
+<li><blockquote>
+<p>NIST. <em>NICE Workforce Framework for Cybersecurity (NICE Framework)</em>. <a href="https://www.nist.gov/itl/applied-cybersecurity/nice"><u>https://www.nist.gov/itl/applied-cybersecurity/nice</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NIST. <em>Workforce Framework for Cybersecurity (NICE Framework)</em>, NIST Special Publication 800-181 Rev. 1, November 2020. <a href="https://csrc.nist.gov/pubs/sp/800/181/r1/final"><u>https://csrc.nist.gov/pubs/sp/800/181/r1/final</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NICCS (CISA). <em>Digital Forensics, work role <span class="id">PD-WRL-002</span></em>. <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/digital-forensics"><u>https://niccs.cisa.gov/tools/nice-framework/work-role/digital-forensics</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NICCS (CISA). <em>Digital Evidence Analysis, work role <span class="id">IN-WRL-002</span></em>. <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/digital-evidence-analysis"><u>https://niccs.cisa.gov/tools/nice-framework/work-role/digital-evidence-analysis</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NICCS (CISA). <em>Cybercrime Investigation, work role <span class="id">IN-WRL-001</span></em>. <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/cybercrime-investigation"><u>https://niccs.cisa.gov/tools/nice-framework/work-role/cybercrime-investigation</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NIST. <em>NICE Framework v2.0.0 Summary of Changes</em>, March 2025. <a href="https://www.nist.gov/document/nice-framework-v2-summary-changes-march-2025508compliantpdf"><u>https://www.nist.gov/document/nice-framework-v2-summary-changes-march-2025508compliantpdf</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NIST. <em>NICE Framework Components v2.0.0 release notice</em>. <a href="https://www.nist.gov/node/1876556"><u>https://www.nist.gov/node/1876556</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NIST. <em>NICE Framework Components change log (v2.2.0, 28 April 2026)</em>. <a href="https://www.nist.gov/node/1310681"><u>https://www.nist.gov/node/1310681</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>NIST. <em>NICE Framework Components v2.2.0 Summary of Changes</em>, April 2026. <a href="https://www.nist.gov/document/nice-framework-v220-summary-changes-april-2026pdf"><u>https://www.nist.gov/document/nice-framework-v220-summary-changes-april-2026pdf</u></a></p>
+</blockquote></li>
+<li><blockquote>
+<p>Faculty of Artificial Intelligence, Cybersecurity Department. <em>Digital Forensics Student Activity Handbook</em>, Activity 1.</p>
+</blockquote></li>
+</ol></article>
+    </div>
+  </section>
+
+  <section class="activity" id="act-2">
+    <div class="wrap">
+      <div class="act-head"><span class="kick"><b>Activity 2</b>Digital Forensics</span><h2>Digital Forensics Laboratory Instruction</h2></div>
+      <details class="contents"><summary>Contents</summary><ol><li><a href="#a2-s1">1. Laboratory Overview</a></li><li><a href="#a2-s2">2. Learning Objectives</a></li><li><a href="#a2-s3">3. Investigation Scenario</a></li><li><a href="#a2-s4">4. Required Hardware and Software</a></li><li><a href="#a2-s5">5. Laboratory Architecture</a></li><li><a href="#a2-s6">6. Evidence Description</a></li><li><a href="#a2-s7">7. Laboratory Configuration</a></li><li><a href="#a2-s8">8. Step-by-Step Procedures</a></li><li><a href="#a2-s9">9. Results and Technical Analysis</a></li><li><a href="#a2-s10">10. Verification Procedures</a></li><li><a href="#a2-s11">11. Troubleshooting</a></li><li><a href="#a2-s12">12. Conclusion</a></li><li><a href="#a2-s13">13. References</a></li><li><a href="#a2-s14">14. Appendices: Screenshots, commands, and configurations.</a></li></ol></details>
+      <article class="report"><p class="callout">Report Title: Digital Forensics Laboratory Instruction</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Detail</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course</td>
+<td>Digital Forensics - Activity 2: Laboratory Instruction</td>
+</tr>
+<tr>
+<td>Institution</td>
+<td>Egyptian Russian University (ERU), Cairo</td>
+</tr>
+<tr>
+<td>Examiner</td>
+<td>Hana Ahmed</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>casper_usb_investigation (Case No. 1)</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Autopsy 4.23.1</td>
+</tr>
+<tr>
+<td>Report date</td>
+<td>December 3, 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a2-s1">1. Laboratory Overview</h2>
+<p>This laboratory focuses on Disk and File System Forensics using Autopsy, an open-source digital forensics platform.</p>
+<p>The laboratory demonstrates how forensic investigators examine digital storage devices through forensic disk images to identify files, inspect file system structures, analyze metadata, investigate deleted files, and extract potentially relevant digital evidence.</p>
+<p>The practical investigation uses a forensic image of an ext3 file system from a bootable USB device containing an Ubuntu 8.10 installation.</p>
+<p>Students will perform a controlled forensic examination and document their findings using appropriate evidence preservation and verification procedures.</p>
+<p><strong>Laboratory Tool:</strong> Autopsy</p>
+<p><strong>Investigation Type:</strong> Disk and File System Forensics</p>
+<h2 id="a2-s2">2. Learning Objectives</h2>
+<p>By completing this laboratory, students should be able to:</p>
+<ol type="1">
+<li><p>Understand the fundamentals of Disk and File System Forensics.</p></li>
+<li><p>Create and configure a forensic investigation case using Autopsy.</p></li>
+<li><p>Import and examine forensic disk images.</p></li>
+<li><p>Identify file system structures and directory contents.</p></li>
+<li><p>Examine file metadata and timestamps.</p></li>
+<li><p>Identify and analyze deleted files.</p></li>
+<li><p>Perform keyword searches across available evidence.</p></li>
+<li><p>Calculate and verify file hashes.</p></li>
+<li><p>Extract relevant digital evidence.</p></li>
+<li><p>Generate forensic examination reports.</p></li>
+<li><p>Apply evidence preservation and documentation procedures.</p></li>
+</ol>
+<h2 id="a2-s3">3. Investigation Scenario</h2>
+<p>A forensic examination is required to analyze a bootable USB storage device containing an Ubuntu 8.10 environment.</p>
+<p>According to the dataset description, the operating system was used to browse several United States Government websites.</p>
+<p>The investigation aims to examine the USB file system, identify stored files and available system artifacts, inspect file metadata, and investigate potentially deleted information.</p>
+<p>The forensic examination will be conducted using Autopsy without modifying the original evidence.</p>
+<p><strong>Investigation Questions:</strong></p>
+<ul>
+<li><p>What files and directories are present?</p></li>
+<li><p>What file system structures can be identified?</p></li>
+<li><p>Are deleted files available?</p></li>
+<li><p>What metadata and timestamps can be extracted?</p></li>
+<li><p>Are there browser-related artifacts?</p></li>
+<li><p>Can relevant files be extracted and verified?</p></li>
+</ul>
+<p>The answers to these questions are summarized in Section 9.6.</p>
+<h2 id="a2-s4">4. Required Hardware and Software</h2>
+<h3 id="a2-hardware-requirements">Hardware Requirements</h3>
+<ul>
+<li><p>Windows-based laptop or desktop computer.</p></li>
+<li><p>Minimum 8 GB RAM recommended for the laboratory.</p></li>
+<li><p>Sufficient available storage for the forensic images, Autopsy case files, and exported results.</p></li>
+<li><p>Intel Core i7</p></li>
+</ul>
+<h3 id="a2-software-requirements">Software Requirements</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Software</strong></th>
+<th><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10/11</td>
+<td>Laboratory operating system</td>
+</tr>
+<tr>
+<td>Autopsy</td>
+<td>Forensic examination</td>
+</tr>
+<tr>
+<td>Sleuth Kit</td>
+<td>File system analysis</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Hash calculation and verification</td>
+</tr>
+<tr>
+<td>7-Zip</td>
+<td>Extracting compressed datasets</td>
+</tr>
+<tr>
+<td>Microsoft Word</td>
+<td>Documentation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a2-security-requirements">Security Requirements</h3>
+<ul>
+<li><p>Use an authorized forensic dataset.</p></li>
+<li><p>Preserve the original evidence.</p></li>
+<li><p>Perform examination on forensic images.</p></li>
+<li><p>Document evidence handling activities.</p></li>
+<li><p>Do not execute suspicious files extracted from the image.</p></li>
+</ul>
+<h2 id="a2-s5">5. Laboratory Architecture</h2>
+<p>The laboratory follows a structured forensic examination workflow.</p>
+<p>The process begins with obtaining an authorized forensic disk image and preserving its integrity. The image is then imported into Autopsy as a data source.</p>
+<p>Autopsy performs automated analysis through selected ingest modules. The examiner subsequently conducts manual examination, reviews extracted artifacts, verifies relevant findings, and generates the final forensic report.</p>
+<p>The diagram below summarizes the eight stages of the examination workflow described above, from obtaining the authorized image (stage 1) to generating the final forensic report (stage 8).</p>
+<figure><img alt="Forensic examination workflow" loading="lazy" src="./media/4763aceee6a8e9129edc7ef130623e04630f64b7.png"/><figcaption>Figure 1: Forensic examination workflow</figcaption></figure>
+<h2 id="a2-s6">6. Evidence Description</h2>
+<p>The laboratory uses a forensic dataset describing an ext3 file system from a bootable USB storage device containing an Ubuntu 8.10 installation.</p>
+<p>The dataset description indicates that the operating system was used to browse several United States Government websites.</p>
+<p>The available evidence files include:</p>
+<ul>
+<li><p>unbinst1.casper-rw.gen0.E01</p></li>
+<li><p>unbinst1.casper-rw.gen1.E01</p></li>
+<li><p>unbinst1.casper-rw.gen2.E01</p></li>
+<li><p>unbinst1.casper-rw.gen3.E01</p></li>
+<li><p>narrative.txt</p></li>
+</ul>
+<p>The E01 files must be examined according to their dataset documentation to determine whether they represent separate forensic images or related image generations.</p>
+<p>The original evidence files are preserved, and examination is conducted using Autopsy.</p>
+<p><strong>Evidence Source:</strong> Digital Corpora – NPS Test Disk Images.</p>
+<p><strong>Note:</strong> Autopsy lists these images as ubnist1.casper-rw.gen0.E01 to gen3.E01 (the dataset's own naming), as seen in the screenshots of this report. Each of the four E01 files was loaded as a separate data source.</p>
+<h2 id="a2-s7">7. Laboratory Configuration</h2>
+<p>This section records how the Autopsy case and the evidence sources were configured before any analysis began.</p>
+<h3 id="a2-s7-1">7.1 Case Creation</h3>
+<p>A new single-user case named casper_usb_investigation was created in Autopsy. The case data is stored in the Disk_Forensics_Lab folder under the examiner's Downloads directory, which keeps all case files together and separate from the original evidence.</p>
+<figure><img alt="Autopsy New Case Information window" loading="lazy" src="./media/750f5b4edac5a46dc397a4aace9d46a2dacd7c14.png"/><figcaption>Figure 2: Autopsy New Case Information window</figcaption></figure>
+<p>The optional information page records the case number (1) and the examiner's name and contact details. This identifies who handled the evidence and is part of the documentation required for evidence handling.</p>
+<figure><img alt="Optional case and examiner information" loading="lazy" src="./media/d88ca5084d5ee59813e197f6c7a4c7e9ef4b4c61.png"/><figcaption>Figure 3: Optional case and examiner information</figcaption></figure>
+<h3 id="a2-s7-2">7.2 Evidence Loading</h3>
+<p>The evidence was added through the Add Data Source wizard (step 3 of 5, Select Data Source). The path points to the evidence folder inside Disk_Forensics_Lab, the time zone is set to (GMT+2:00) Africa/Cairo, and the sector size is left on Auto Detect. No BitLocker password or hash values were entered, and the Ignore orphan files option is unchecked. Autopsy opens the images read-only, so the original evidence is not modified.</p>
+<figure><img alt="Add Data Source wizard - Select Data Source step" loading="lazy" src="./media/e5759090d71374ad180e0c4fe7bef77d9a6b0be6.png"/><figcaption>Figure 4: Add Data Source wizard - Select Data Source step</figcaption></figure>
+<p>After loading, the Data Sources node lists four hosts, one per image: gen0 (E01_1), gen1 (E01_12), gen2 (E01_1595) and gen3 (E01_4705). The File Views, Data Artifacts, Analysis Results, OS Accounts, Tags, Score and Reports nodes provide the starting points for the examination.</p>
+<figure><img alt="Data Sources tree after the four images were added" loading="lazy" src="./media/69e5ab2a03b308b0c9a4486ff53e43661cb5f539.png"/><figcaption>Figure 5: Data Sources tree after the four images were added</figcaption></figure>
+<h3 id="a2-s7-3">7.3 Configuration Summary</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Setting</strong></th>
+<th><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case name</td>
+<td>casper_usb_investigation</td>
+</tr>
+<tr>
+<td>Case type</td>
+<td>Single-User</td>
+</tr>
+<tr>
+<td>Case folder</td>
+<td>C:\Users\Ahmed Elsherif\Downloads\Disk_Forensics_Lab\casper_usb_investigation</td>
+</tr>
+<tr>
+<td>Case number / Examiner</td>
+<td>1 / Hana_ahmed</td>
+</tr>
+<tr>
+<td>Data sources</td>
+<td>4 (gen0, gen1, gen2, gen3 E01 images)</td>
+</tr>
+<tr>
+<td>Ingest scope</td>
+<td>All Files, Directories, and Unallocated Space</td>
+</tr>
+<tr>
+<td>Ingest modules not enabled</td>
+<td>Keyword Search, Cyber Triage Malware Scanner</td>
+</tr>
+<tr>
+<td>Autopsy version</td>
+<td>4.23.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a2-s8">8. Step-by-Step Procedures</h2>
+<p>The examination was carried out in the following ordered steps. Each step points to the figure that documents it.</p>
+<h3 id="a2-s8-1">8.1 Prepare the Evidence</h3>
+<ol type="1">
+<li><p>Obtain the authorized dataset from Digital Corpora (NPS Test Disk Images).</p></li>
+<li><p>Extract the compressed dataset with 7-Zip into a dedicated evidence folder.</p></li>
+<li><p>Keep the original files unchanged and read the dataset narrative (narrative.txt).</p></li>
+<li><p>Record the file names and hashes of the evidence before analysis (commands in Section 14.2).</p></li>
+</ol>
+<h3 id="a2-s8-2">8.2 Create the Case</h3>
+<p>Start Autopsy, choose New Case, and enter the case name and base directory (Figure 2), then the case number and examiner details (Figure 3).</p>
+<h3 id="a2-s8-3">8.3 Add the Data Sources</h3>
+<p>Use Add Data Source to add the four E01 images (Figure 4). Confirm that all four appear under Data Sources (Figure 5).</p>
+<h3 id="a2-s8-4">8.4 Run the Ingest Modules</h3>
+<p>The ingest modules are started from the Tools menu by choosing Run Ingest Modules and then selecting the data source to process (gen0 to gen3 are listed).</p>
+<figure><img alt="Tools &gt; Run Ingest Modules menu" loading="lazy" src="./media/be2c63c6be570d1ea5b01a44a01a362222458ec7.png"/><figcaption>Figure 6: Tools &gt; Run Ingest Modules menu</figcaption></figure>
+<p>The configuration window runs the modules on All Files, Directories, and Unallocated Space. Recent Activity, Hash Lookup, File Type Identification, Extension Mismatch Detector, Embedded File Extractor, Picture Analyzer, PhotoRec Carver and Data Source Integrity are among the enabled modules. Keyword Search and Cyber Triage Malware Scanner are not enabled in this run.</p>
+<figure><img alt="Run Ingest Modules configuration window" loading="lazy" src="./media/0a1caa67dfe78b77bebc13912bf0eb373054d328.png"/><figcaption>Figure 7: Run Ingest Modules configuration window</figcaption></figure>
+<p>While ingest runs, the Ingest Messages window logs each module as it starts and finishes. For gen0 it shows Recent Activity started and finished with no errors and produced browser results, aLeapp processing completed, File Type Identification and PhotoRec Carver reported results, and the GPX Parser found 0 files. iLEAPP was skipped because the data source does not appear to be an iOS image. Hash Lookup warned that no notable or known hash set was configured. Data Source Integrity started and then reported that the integrity of ubnist1.casper-rw.gen0.E01 is verified. The window shows 14 messages in total.</p>
+<figure><img alt="Ingest Messages window during processing of gen0" loading="lazy" src="./media/4827710fea6171ab4ad8af2e1e6ba6ae12ef5691.png"/><figcaption>Figure 8: Ingest Messages window during processing of gen0</figcaption></figure>
+<h3 id="a2-s8-5">8.5 Examine the File System</h3>
+<p>The File Types view groups files by extension. It shows 3,379 images, 3 videos, 46 archives and 120 databases, and the document types HTML (18), Office (35), PDF (45) and Plain Text (175). No executable files (.exe, .dll, .bat, .cmd, .com) were found.</p>
+<figure><img alt="File Views &gt; File Types &gt; By Extension" loading="lazy" src="./media/ea787b1176aad4b808887c2659d1ad7cbf089b09.png"/><figcaption>Figure 9: File Views &gt; File Types &gt; By Extension</figcaption></figure>
+<p>The Deleted Files view lists files that were removed from the file system but are still recoverable. Autopsy reports 754 deleted file system entries.</p>
+<figure><img alt="File Views &gt; Deleted Files" loading="lazy" src="./media/692cc078df765b3a054a7052b7a1fb0bcf0a0aa3.png"/><figcaption>Figure 10: File Views &gt; Deleted Files</figcaption></figure>
+<p>Browsing to /home/ubuntu/Desktop/MyStuff on the gen1 image lists 14 entries: 12 files (6 PDF, 4 DOC and 2 XLS documents with FCC-08-281 names) plus the current and parent folders. The table shows each file's Modified, Change and Access times, size, allocation flags and location. All files were last modified on 2008-12-28 between 23:31 and 23:32 EET, are marked Allocated, and range in size from 22,528 to 207,263 bytes. The Created Time column reads 0000-00-00 00:00:00 for every entry because the ext3 file system does not store a creation time.</p>
+<figure><img alt="MyStuff folder listing on gen1 with file timestamps" loading="lazy" src="./media/c95d9aa14601d43f16e136dc5fa5d4512d6910a0.png"/><figcaption>Figure 11: MyStuff folder listing on gen1 with file timestamps</figcaption></figure>
+<p>Selecting FCC-08-281A5.PDF and opening the File Metadata tab shows the details of a single file. It is an application/pdf file of 55,634 bytes at /home/ubuntu/Desktop/MyStuff on gen1, with both the file name and metadata marked Allocated. Modified, Accessed and Changed are all 2008-12-28 23:32:32 EET and Created is 0000-00-00 00:00:00. Autopsy calculated MD5 01b4697d193d91aa8d4f15542f077757 and SHA-256 e4d7fbcf01fe2f9907b56e433eb902a293a3aed770db7d33a0f905363d24859c, and Hash Lookup returned UNKNOWN because no hash set was configured. The Downloaded From field records the source URL http://hraunfoss.fcc.gov/edocs_public/attachmatch/FCC-08-281A5.pdf, which links the file to a United States Government website. The Sleuth Kit istat output gives inode 15649, group 2, uid/gid 999/999, mode rrw-r--r-- and size 55634.</p>
+<figure><img alt="File Metadata tab for FCC-08-281A5.PDF" loading="lazy" src="./media/f607a71ff25b3b23442290176d436841251c9baf.png"/><figcaption>Figure 12: File Metadata tab for FCC-08-281A5.PDF</figcaption></figure>
+<h3 id="a2-s8-6">8.6 Build a Timeline of Activity</h3>
+<p>After the individual timestamps were reviewed, the Autopsy Timeline tool (Timeline button on the toolbar) was opened to see when activity happened across the evidence. The window is in Counts view mode with a logarithmic scale and times shown in the local time zone. The chart covers July 2006 to July 2007, starting at Jul 27, 2006, 5:04:38 AM, and shows events in March, May, June and July 2007, with June the busiest month. The strip below the chart shows that more events continue toward later dates beyond the visible range. The left panel provides the Zoom controls (time units, event type, description detail), Filters (such as Must include text and Must be tagged) and the History buttons, and the Details and List view modes give the individual events behind each bar. The results table is empty because no time range was selected.</p>
+<figure><img alt="Autopsy Timeline in Counts view" loading="lazy" src="./media/8d8213a31b312614aeae50d313d8d08d389a1f1a.png"/><figcaption>Figure 13: Autopsy Timeline in Counts view</figcaption></figure>
+<h3 id="a2-s8-7">8.7 Analyze Browser and User Artifacts</h3>
+<p>The Recent Activity module reports which browsers left data on gen2: Firefox and Microsoft Edge analyzers found data, while the Chromium, Internet Explorer and Safari analyzers did not.</p>
+<figure><img alt="Browser Data summary for gen2" loading="lazy" src="./media/41c8886db49951746352d279a39656589a888aa8.png"/><figcaption>Figure 14: Browser Data summary for gen2</figcaption></figure>
+<p>The Data Artifacts and Analysis Results trees summarize the extracted user activity: 176 web bookmarks, 10 cookies, 29 downloads, 4 form autofill entries, 168 history entries, 2 web searches, 1 communication account and 1 e-mail message, plus 30 EXIF metadata results, 30 suspected user content items and 2 web categories.</p>
+<figure><img alt="Data Artifacts and Analysis Results tree" loading="lazy" src="./media/fdd08661cba0a5e6f9ce2128fb04f57cad81b965.png"/><figcaption>Figure 15: Data Artifacts and Analysis Results tree</figcaption></figure>
+<h3 id="a2-s8-8">8.8 Keyword Search</h3>
+<p>Because Keyword Search was not enabled in the first ingest run, it was started separately through Tools &gt; Run Ingest Modules. The window below shows the Keyword Search module selected with the Email Addresses keyword list enabled, UTF-8 and UTF-16 encodings, and Add text to Solr Index checked. OCR is not enabled. The yellow warning icons next to the other modules only indicate that those modules were already run on this data source. In this run the ingest returned an error and did not finish, so full-text results could not be produced (see Section 11).</p>
+<figure><img alt="Keyword Search ingest module selected" loading="lazy" src="./media/6233b5b4c234f8e701cd189315d2d90667c0c4bd.png"/><figcaption>Figure 16: Keyword Search ingest module selected</figcaption></figure>
+<h3 id="a2-s8-9">8.9 Extract Relevant Evidence</h3>
+<p>Relevant files are exported with Extract File(s) from the right-click menu so they can be examined outside the case, and extracted files must not be executed. An exported document from the MyStuff folder was opened in a PDF reader outside Autopsy. It is a Federal Communications Commission document, FCC 08-281: the Statement of Commissioner Jonathan S. Adelstein on the Implementation of the Short-term Analog Flash and Emergency Readiness Act and the DTV Transition “Analog Nightlight” Program (MB Docket No. 08-255). This confirms the extracted file is intact and readable, and it fits the dataset description of a USB system used with United States Government material.</p>
+<figure><img alt="Exported FCC document opened in a PDF reader" loading="lazy" src="./media/21825e805654626ba177aab97e98e4a662cddb1b.png"/><figcaption>Figure 17: Exported FCC document opened in a PDF reader</figcaption></figure>
+<h3 id="a2-s8-10">8.10 Verify the Evidence</h3>
+<p>Image integrity and file hashes are verified as described in Section 10.</p>
+<h3 id="a2-s8-11">8.11 Generate the Report</h3>
+<p>Generate Report is opened from the toolbar. HTML Report is the default module; the Excel Report module was selected for this laboratory.</p>
+<figure><img alt="Generate Report - report module selection" loading="lazy" src="./media/0455949f67d7066c54d4702af950f1cd27ea3e0d.png"/><figcaption>Figure 18: Generate Report - report module selection</figcaption></figure>
+<p>The report wizard asks which data sources to include. All four images (gen0 to gen3) are selected.</p>
+<figure><img alt="Generate Report - data source selection" loading="lazy" src="./media/65958f9d7920fd39a4d6588a9a7e4c727cec584e.png"/><figcaption>Figure 19: Generate Report - data source selection</figcaption></figure>
+<p>The report scope is set to All Results, so every artifact found by the ingest modules is included.</p>
+<figure><img alt="Generate Report - result scope" loading="lazy" src="./media/3af84343e68f4532e874cf792ebfbf7621929f1b.png"/><figcaption>Figure 20: Generate Report - result scope</figcaption></figure>
+<p>The progress window confirms that the Excel report was generated successfully and shows the path where it was saved.</p>
+<figure><img alt="Report generation progress" loading="lazy" src="./media/de64b6b17523a4d3a5f0f7bb45064730b1dc2e09.png"/><figcaption>Figure 21: Report generation progress</figcaption></figure>
+<p>Autopsy saves the output in the Reports folder inside the casper_USB_investigation case directory.</p>
+<figure><img alt="Reports folder inside the case directory" loading="lazy" src="./media/b0e3e2a5aeba77ff7bcfa72cc519c050dff7c178.png"/><figcaption>Figure 22: Reports folder inside the case directory</figcaption></figure>
+<p>The generated report is a single Microsoft Excel workbook (Excel.xlsx, 37 KB) that contains the examination results.</p>
+<figure><img alt="Generated Excel report file" loading="lazy" src="./media/64a06aecc843faefb4f65f5b9dd4d8cf853e0986.png"/><figcaption>Figure 23: Generated Excel report file</figcaption></figure>
+<h2 id="a2-s9">9. Results and Technical Analysis</h2>
+<h3 id="a2-s9-1">9.1 Evidence Summary</h3>
+<p>Four forensic images (gen0 to gen3) were loaded and processed (Figure 5). The Data Source Integrity check on gen0 confirmed that the image matches its stored hash (Figure 24).</p>
+<h3 id="a2-s9-2">9.2 File System Content</h3>
+<p>The files recovered from the images by extension are listed below (Figure 9).</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Category</strong></th>
+<th><strong>Count</strong></th>
+<th><strong>Note</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Images</td>
+<td>3,379</td>
+<td>Largest category</td>
+</tr>
+<tr>
+<td>Videos</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Archives</td>
+<td>46</td>
+<td></td>
+</tr>
+<tr>
+<td>Databases</td>
+<td>120</td>
+<td></td>
+</tr>
+<tr>
+<td>Documents - HTML</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>Documents - Office</td>
+<td>35</td>
+<td></td>
+</tr>
+<tr>
+<td>Documents - PDF</td>
+<td>45</td>
+<td></td>
+</tr>
+<tr>
+<td>Documents - Plain Text</td>
+<td>175</td>
+<td></td>
+</tr>
+<tr>
+<td>Documents - Rich Text</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Executables (.exe, .dll, .bat, .cmd, .com)</td>
+<td>0</td>
+<td>None present</td>
+</tr>
+</tbody>
+</table></div>
+<p>Images dominate the content, which is consistent with a system used for web browsing (cached page images). The absence of executable files means no suspicious executables needed to be handled in this dataset.</p>
+<h3 id="a2-s9-3">9.3 Deleted Files</h3>
+<p>Autopsy found 754 deleted file system entries (Figure 10). Deleted content can be reviewed in the Deleted Files view, and its metadata and content inspected like any other file.</p>
+<h3 id="a2-s9-4">9.4 Browser and User Activity</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Browser analyzer (gen2)</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firefox</td>
+<td>Found</td>
+</tr>
+<tr>
+<td>Microsoft Edge</td>
+<td>Found</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Internet Explorer</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>Not found</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Artifact</strong></th>
+<th><strong>Count</strong></th>
+<th><strong>Type</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Bookmarks</td>
+<td>176</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Web History</td>
+<td>168</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Web Downloads</td>
+<td>29</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Web Cookies</td>
+<td>10</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Web Form Autofill</td>
+<td>4</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Web Search</td>
+<td>2</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>E-Mail Messages</td>
+<td>1</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>Communication Accounts</td>
+<td>1</td>
+<td>Data Artifact</td>
+</tr>
+<tr>
+<td>EXIF Metadata</td>
+<td>30</td>
+<td>Analysis Result</td>
+</tr>
+<tr>
+<td>User Content Suspected</td>
+<td>30</td>
+<td>Analysis Result</td>
+</tr>
+<tr>
+<td>Web Categories</td>
+<td>2</td>
+<td>Analysis Result</td>
+</tr>
+</tbody>
+</table></div>
+<p>The presence of history, bookmarks, cookies and downloads supports the scenario that the system was used to browse websites (Figure 14, Figure 15). The individual websites visited are listed in the Web History table and were not itemized in this report.</p>
+<h3 id="a2-s9-5">9.5 Metadata and Timestamps</h3>
+<p>File timestamps are read from the Modified, Change and Access Time columns of the file listing (Figure 11) and, for a single file, from the File Metadata tab (Figure 12). The documents in /home/ubuntu/Desktop/MyStuff on gen1 (FCC-08-281 PDF, DOC and XLS files) were all last modified on 2008-12-28 between 23:31 and 23:32 EET, and their Created Time is shown as 0000-00-00 because ext3 does not record creation times. For FCC-08-281A5.PDF the metadata also records its source, a download from the FCC website (hraunfoss.fcc.gov), which matches the scenario of browsing United States Government websites. The Timeline view (Figure 13) places events on a time axis: the visible range shows activity in March, May, June and July 2007, with the highest count in June. The 30 EXIF Metadata results identify image files that carry embedded camera or editing information, which can be reviewed for dates and device details.</p>
+<h3 id="a2-s9-6">9.6 Answers to the Investigation Questions</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Question</strong></th>
+<th><strong>Finding</strong></th>
+<th><strong>Reference</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What files and directories are present?</td>
+<td>Thousands of files across four images, mainly images, text, PDF, Office and HTML files, plus databases and archives.</td>
+<td>Figure 9</td>
+</tr>
+<tr>
+<td>What file system structures can be identified?</td>
+<td>The ext3 file system of the USB device (per the dataset description), browsable under each data source in the Data Sources tree.</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>Are deleted files available?</td>
+<td>Yes. 754 deleted file system entries were identified.</td>
+<td>Figure 10</td>
+</tr>
+<tr>
+<td>What metadata and timestamps can be extracted?</td>
+<td>Modified, Change and Access times and size from the file listing (no creation time on ext3), and 30 EXIF results.</td>
+<td>Figure 11, Figure 15</td>
+</tr>
+<tr>
+<td>Are there browser-related artifacts?</td>
+<td>Yes. Firefox and Microsoft Edge data on gen2, with history, bookmarks, cookies and downloads.</td>
+<td>Figure 14, Figure 15</td>
+</tr>
+<tr>
+<td>Can relevant files be extracted and verified?</td>
+<td>Yes. A document was exported and opened intact, Autopsy recorded its MD5 and SHA-256, and image integrity was verified (MD5 match).</td>
+<td>Figure 17, Figure 12, Figure 24</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a2-s10">10. Verification Procedures</h2>
+<p>The following checks were used to confirm that the evidence was preserved and that the findings can be trusted.</p>
+<p>The Data Source Integrity module compared the MD5 hash calculated from the gen0 image with the hash stored in the E01 file. Both values are 761c3476a18a87699b6b9776433d198d and the result is reported as verified, which shows the image was not altered.</p>
+<figure><img alt="Data Source Verification Results for gen0" loading="lazy" src="./media/f10cdb3619db432231bab6ebaebd5ed9c1c8fa17.png"/><figcaption>Figure 24: Data Source Verification Results for gen0</figcaption></figure>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Check</strong></th>
+<th><strong>Method</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image integrity (gen0)</td>
+<td>Autopsy Data Source Integrity (MD5)</td>
+<td>Verified - hashes match</td>
+</tr>
+<tr>
+<td>Original evidence</td>
+<td>Work only on images inside Autopsy</td>
+<td>No changes made</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>Compare Autopsy trees with the Excel report</td>
+<td>Report generated</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a2-s11">11. Troubleshooting</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Problem</strong></th>
+<th><strong>Solution</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autopsy cannot open an E01 image</td>
+<td>Check that the file is fully extracted and that all segments are in the same folder; re-extract with 7-Zip if needed.</td>
+</tr>
+<tr>
+<td>Integrity check does not verify</td>
+<td>Do not continue. Copy the evidence again from the original source and re-check.</td>
+</tr>
+<tr>
+<td>Ingest is slow or Autopsy freezes</td>
+<td>Close other programs, make sure at least 8 GB RAM is available, and run fewer modules at a time.</td>
+</tr>
+<tr>
+<td>Keyword search returns no hits</td>
+<td>Run the Keyword Search ingest module or use the manual search, and check the spelling and the search scope.</td>
+</tr>
+<tr>
+<td>Keyword Search ingest ends with an error</td>
+<td>Close Autopsy completely and end any leftover java.exe processes, allow Java through the Windows firewall, pause OneDrive sync for the case folder or create the case in a plain folder such as C:\Cases, raise the Maximum JVM Memory in Tools &gt; Options &gt; Application, and run the module again. If it still fails, use Tools &gt; File Search by Attributes to search by file name.</td>
+</tr>
+<tr>
+<td>Report is empty or incomplete</td>
+<td>Select All Results and all data sources in the report wizard, and wait until ingest has finished.</td>
+</tr>
+<tr>
+<td>Case folder cannot be created</td>
+<td>Choose a base directory you have write access to, such as Downloads or Documents.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a2-s12">12. Conclusion</h2>
+<p>This laboratory applied Disk and File System Forensics with Autopsy to a USB image of an Ubuntu 8.10 system. A case was created, four E01 images were loaded and processed, and the file system, deleted files, browser artifacts and metadata were examined.</p>
+<p>The examination found a large set of files (mainly images), 754 deleted entries, Firefox and Microsoft Edge data, and web history, bookmarks, cookies and downloads that support the dataset description of browsing government websites. The integrity check on gen0 confirmed that the image was preserved without change, and the results were exported to an Excel report.</p>
+<p>The laboratory met its learning objectives by showing how a forensic case is built, examined, verified and documented, while keeping the original evidence unchanged.</p>
+<h2 id="a2-s13">13. References</h2>
+<ol type="1">
+<li><p>Carrier, B. The Sleuth Kit and Autopsy documentation. https://www.sleuthkit.org/autopsy/</p></li>
+<li><p>Digital Corpora. NPS Test Disk Images (ubnist1 casper-rw dataset). https://digitalcorpora.org/</p></li>
+<li><p>Kent, K., Chevalier, S., Grance, T. and Dang, H. Guide to Integrating Forensic Techniques into Incident Response, NIST SP 800-86, 2006.</p></li>
+<li><p>Autopsy User Documentation, Basis Technology. https://sleuthkit.org/autopsy/docs/user-docs/</p></li>
+</ol>
+<h2 id="a2-s14">14. Appendices: Screenshots, commands, and configurations.</h2>
+<h3 id="a2-s14-1">14.1 Screenshot Index</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Figure</strong></th>
+<th><strong>Title</strong></th>
+<th><strong>Section</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 1</td>
+<td>Forensic examination workflow</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Figure 2</td>
+<td>Autopsy New Case Information window</td>
+<td>7.1</td>
+</tr>
+<tr>
+<td>Figure 3</td>
+<td>Optional case and examiner information</td>
+<td>7.1</td>
+</tr>
+<tr>
+<td>Figure 4</td>
+<td>Add Data Source wizard - Select Data Source step</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>Figure 5</td>
+<td>Data Sources tree after the four images were added</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>Figure 6</td>
+<td>Tools &gt; Run Ingest Modules menu</td>
+<td>8.4</td>
+</tr>
+<tr>
+<td>Figure 7</td>
+<td>Run Ingest Modules configuration window</td>
+<td>8.4</td>
+</tr>
+<tr>
+<td>Figure 8</td>
+<td>Ingest Messages window during processing of gen0</td>
+<td>8.4</td>
+</tr>
+<tr>
+<td>Figure 9</td>
+<td>File Views &gt; File Types &gt; By Extension</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Figure 10</td>
+<td>File Views &gt; Deleted Files</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Figure 11</td>
+<td>MyStuff folder listing on gen1 with file timestamps</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Figure 12</td>
+<td>File Metadata tab for FCC-08-281A5.PDF</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Figure 13</td>
+<td>Autopsy Timeline in Counts view</td>
+<td>8.6</td>
+</tr>
+<tr>
+<td>Figure 14</td>
+<td>Browser Data summary for gen2</td>
+<td>8.7</td>
+</tr>
+<tr>
+<td>Figure 15</td>
+<td>Data Artifacts and Analysis Results tree</td>
+<td>8.7</td>
+</tr>
+<tr>
+<td>Figure 16</td>
+<td>Keyword Search ingest module selected</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td>Figure 17</td>
+<td>Exported FCC document opened in a PDF reader</td>
+<td>8.9</td>
+</tr>
+<tr>
+<td>Figure 18</td>
+<td>Generate Report - report module selection</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 19</td>
+<td>Generate Report - data source selection</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 20</td>
+<td>Generate Report - result scope</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 21</td>
+<td>Report generation progress</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 22</td>
+<td>Reports folder inside the case directory</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 23</td>
+<td>Generated Excel report file</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>Figure 24</td>
+<td>Data Source Verification Results for gen0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a2-s14-2">14.2 Commands</h3>
+<p>PowerShell commands used to calculate and verify hashes (run in the evidence folder):</p>
+<pre class="code"><code>Get-FileHash -Algorithm MD5 .\unbinst1.casper-rw.gen0.E01
+Get-FileHash -Algorithm SHA256 .\unbinst1.casper-rw.gen0.E01
+Get-FileHash -Algorithm SHA256 .\&lt;exported_file&gt;</code></pre>
+<p>Note: Autopsy verifies the MD5 hash of the acquired data stored inside the E01 file, so it will not equal the hash of the E01 container file itself.</p>
+<h3 id="a2-s14-3">14.3 Configurations</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Configuration</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autopsy</td>
+<td>Version 4.23.1, single-user case</td>
+</tr>
+<tr>
+<td>Ingest modules</td>
+<td>All Files, Directories, and Unallocated Space; Recent Activity, Hash Lookup, File Type Identification, Extension Mismatch Detector, Embedded File Extractor, Picture Analyzer, Email Parser, Encryption Detection, Interesting Files Identifier, Central Repository, PhotoRec Carver, Virtual Machine Extractor, Data Source Integrity, Android Analyzer (aLEAPP), DJI Drone Analyzer enabled</td>
+</tr>
+<tr>
+<td>Not enabled in the first run</td>
+<td>Keyword Search (run separately, see 8.8), Cyber Triage Malware Scanner</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Excel Report, all data sources, All Results</td>
+</tr>
+<tr>
+<td>Report location</td>
+<td>...\casper_USB_investigation\Reports\casper_USB_ investigation Excel Report 12-03-2026-00-12-25\Excel.xlsx</td>
+</tr>
+</tbody>
+</table></div></article>
+    </div>
+  </section>
+
+  <section class="activity" id="act-3">
+    <div class="wrap">
+      <div class="act-head"><span class="kick"><b>Activity 3</b>Digital Forensics</span><h2>Digital Forensic Investigation of Advertisements Displayed in 6th of October District</h2></div>
+      <details class="contents"><summary>Contents</summary><ol><li><a href="#a3-s1">1. Executive Summary</a></li><li><a href="#a3-s2">2. Incident Background</a></li><li><a href="#a3-s3">3. Information Gathering and Source Evaluation</a></li><li><a href="#a3-s4">4. Incident Classification</a></li><li><a href="#a3-s5">5. Digital Evidence Identification</a></li><li><a href="#a3-s6">6. Evidence Acquisition and Preservation Plan</a></li><li><a href="#a3-s7">7. Chain of Custody</a></li><li><a href="#a3-s8">8. Incident Timeline Reconstruction</a></li><li><a href="#a3-s9">9. Technical Hypothesis Analysis</a></li><li><a href="#a3-s10">10. Investigation Findings</a></li><li><a href="#a3-s11">11. Evidence Gaps and Limitations</a></li><li><a href="#a3-s12">12. Security Recommendations</a></li><li><a href="#a3-s13">13. Conclusion</a></li><li><a href="#a3-s14">14. References</a></li><li><a href="#a3-s15">15. Appendices</a></li></ol></details>
+      <article class="report"><h3 class="kicker">Submission Cover Page</h3>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Faculty</td>
+<td>Faculty of Artificial Intelligence</td>
+</tr>
+<tr>
+<td>Department</td>
+<td>Cybersecurity Department</td>
+</tr>
+<tr>
+<td>Course</td>
+<td>Digital Forensics</td>
+</tr>
+<tr>
+<td>Activity Number</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Activity Title</td>
+<td>Digital Forensic Investigation of Advertisements Displayed in 6th of October District</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="kicker">Student/Team Information</h3>
+<div class="student-line"><strong>Hana Ahmed Elsherif</strong><span class="sid">Student ID: 245032</span></div>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Instructor</td>
+<td>Dr Ali Allam</td>
+</tr>
+<tr>
+<td>Submission Date</td>
+<td>8 December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="kicker">Declaration</h3>
+<p>We confirm that this submission represents our own academic work. All external resources, references, datasets, and tools used have been appropriately acknowledged.</p>
+<p class="callout">Student Signature(s): ....................................</p>
+<p class="callout">Report Title: Digital Forensic Investigation of the 6th of October District Advertising Incident</p>
+<p><strong>How to read this report.</strong> Sources are cited as S01 to S11 (see Section 3).</p>
+<h2 id="a3-s1">1. Executive Summary</h2>
+<p>On Thursday 29 October 2026, explicit video footage appeared on a large roadside digital advertising screen on the 26 July Corridor in Giza, on the road that leads towards 6th of October City. Egypt's Interior Ministry said the incident was linked to a cyberattack on the website of an international firm that distributes advertising content electronically, and that the same material appeared on screens in several other countries at the same time. The Egyptian operator said an unknown party had gained unauthorised access to one of its screens; it switched the screen off and suspended broadcasts on its screens. </p>
+<p>A hacking group calling itself Leakers$ claimed responsibility on Telegram and said it exploited a flaw in the software that sends content to LED displays. No arrest, technical method or perpetrator has been confirmed by the authorities in the sources reviewed.</p>
+<p>The team gathered eleven public sources and no forensic image, log file or network capture was provided or available. No technical examination was therefore possible, and no cause is declared confirmed. The explanation that best fits the official attribution is a compromise of the content-distribution platform (Hypothesis H1), but this remains a hypothesis until platform and controller logs are examined by an authorised investigator.</p>
+<h2 id="a3-s2">2. Incident Background</h2>
+<h3 id="a3-s2-1">2.1 What happened</h3>
+<p>The sources agree on the following points. </p>
+<ul>
+<li><p><strong>Date:</strong> Thursday 29 October 2026 (S01, S03, S05). The time of day was not reported by any source.</p></li>
+<li><p><strong>Place:</strong> a large digital screen above the 26 July Corridor (Axis) in Giza Governorate, heading towards 6th of October City or Sheikh Zayed City (S02, S03, S04, S09).</p></li>
+<li><p><strong>Content:</strong> pornographic or explicit footage (S02, S03, S04). The footage is not reproduced or described further in this report.</p></li>
+<li><p><strong>Reaction:</strong> drivers filmed the screen and the videos spread on social media (S02, S03, S06).</p></li>
+<li><p><strong>Operator:</strong> an Egyptian advertising company that has a contract with an international firm for electronic distribution of advertising content (S01, S02, S03, S04, S05).</p></li>
+<li><p><strong>Official position:</strong> the Interior Ministry said the international firm's website was hacked, that the footage appeared on similar screens in several countries at the same time, and that legal measures had been taken (S01, S02, S04, S05, S06).</p></li>
+</ul>
+<h3 id="a3-s2-2">2.2 Where the incident sits in relation to the 6th of October District</h3>
+<p>The activity title refers to the 6th of October District. None of the sources locates the screen inside the district boundary. They place it on the 26 July Corridor in Giza, on the stretch that leads towards 6th of October City and Sheikh Zayed City. The exact position of the screen has not been published. This report therefore treats the incident as the Giza 26 July Corridor screen incident reported on 29 October 2026 and does not claim any more precise location. It is assumed that this is the incident the activity refers to, because it is the only matching advertising-screen incident found in this area at the time of writing.</p>
+<h3 id="a3-s2-3">2.3 Related incidents</h3>
+<p>Reports say similar footage appeared on digital screens in other countries on the same day. Malaysia: eight LED screens of the Kluang Municipal Council in Johor were reportedly hacked and showed obscene material; the council filed a police report and shut its screens (S06, S07, S08). Brazil: a billboard near the BR-343 highway in Campo Maior showed explicit content, and its operator confirmed a cyberattack and filed a police report (S07). Iraq was also mentioned (S03, S06). Investigators had not confirmed that every incident came from the same cause (S07).</p>
+<p>Earlier cases are cited as background only. In 2016 an LED screen in South Jakarta showed an adult film, and a 24-year-old IT analyst was later arrested after login details were reportedly exposed (S06). An Iraqi Interior Ministry arrest in 2023 for hacking advertising screens in Baghdad is mentioned in S04.</p>
+<h3 id="a3-s2-4">2.4 How digital advertising screens normally work</h3>
+<p>based on general technical background and the context given in S03. A digital out-of-home screen is driven by a controller that plays media files. Content is either loaded locally, for example by USB or HDMI, or pushed from a central management platform that operators reach through a web or mobile interface. A distribution provider may run one platform for customers in many countries. This is why one breach of a shared platform could change content on screens in several countries at once, which matches the Interior Ministry's description.</p>
+<h2 id="a3-s3">3. Information Gathering and Source Evaluation</h2>
+<h3 id="a3-s3-1">3.1 Answers to the information-gathering questions</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Question</strong></th>
+<th><strong>Answer from the sources</strong></th>
+<th><strong>Sources</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. When did it occur?</td>
+<td>Thursday 29 October 2026. Time of day not reported. Gulf News says "reportedly" 29 October.</td>
+<td>S01, S02, S03, S05</td>
+</tr>
+<tr>
+<td>2. Where did it occur?</td>
+<td>Roadside screen on the 26 July Corridor, Giza, towards 6th of October City / Sheikh Zayed City. Exact site not published.</td>
+<td>S02, S03, S04, S09</td>
+</tr>
+<tr>
+<td>3. What was displayed?</td>
+<td>Pornographic or explicit footage. One source says it lasted only a few seconds; others give no duration.</td>
+<td>S02, S03, S04</td>
+</tr>
+<tr>
+<td>4. Which platforms or displays were involved?</td>
+<td>A screen of the Egyptian operator (named Al Arabia United in S02 and S06). The international distribution firm is not named by the authorities. Screens in other countries are reported.</td>
+<td>S01, S02, S06</td>
+</tr>
+<tr>
+<td>5. What did authorities publish?</td>
+<td>Interior Ministry: unauthorised broadcast detected; breach traced to an international firm's website; legal procedures started. Local authorities ordered digital screens shut; referral to the Public Prosecution was expected.</td>
+<td>S01, S04, S05</td>
+</tr>
+<tr>
+<td>6. What photographs or videos exist?</td>
+<td>Videos filmed by drivers circulated on social media. Some carried a watermark pointing to a Telegram channel (S06). No original file was collected for this report.</td>
+<td>S02, S03, S06</td>
+</tr>
+<tr>
+<td>7. Are there conflicting reports?</td>
+<td>Yes. See Section 3.3.</td>
+<td>S01 to S11</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a3-s3-2">3.2 Source register</h3>
+<p>Each source was read on 8 December 2026. Several pages were served as a stored copy of the page, so wording may differ slightly from the live site. Reliability was rated on authorship, closeness to the official statement, corroboration by other sources, and specificity.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>ID</strong></th>
+<th><strong>Source</strong></th>
+<th><strong>Published</strong></th>
+<th><strong>Information obtained</strong></th>
+<th><strong>Reliability</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>Egyptian Streets</td>
+<td>30 Oct 2026</td>
+<td>Incident on Thu 29 Oct; Interior Ministry attributes it to a hack of an international provider's website; broadcasts suspended; legal measures.</td>
+<td>Medium-High: independent outlet relaying an official statement; names no operator.</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Gulf News (Huda Ata)</td>
+<td>31 Oct 2026 (updated)</td>
+<td>26 July Corridor towards Sheikh Zayed; operator statement (Al Arabia United); security source; authenticity of video being checked.</td>
+<td>Medium-High: detailed, attributes each claim.</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>Cairo Mubasher</td>
+<td>29 Oct 2026, 22:12 (+03:00)</td>
+<td>Screen towards 6th of October City; official findings; unverified Telegram claims; general technical context.</td>
+<td>Medium: same-day report; context is general.</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>Al-Araby Al-Jadeed (Arabic)</td>
+<td>30 Oct 2026</td>
+<td>Footage lasted a few seconds; local authorities ordered screens shut; prosecution referral expected; Baghdad case.</td>
+<td>Medium: single source for duration.</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>SEE News (Sada Elbalad)</td>
+<td>29 Oct 2026, 21:46 (UTC+3)</td>
+<td>Text of the Interior Ministry statement; firm, countries and method not named.</td>
+<td>Medium-High: closest to the official statement.</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>IBTimes UK</td>
+<td>3 Nov 2026</td>
+<td>Multi-country summary; Leakers$ claims; Kluang; Iraq and Brazil; 2016 Jakarta case.</td>
+<td>Medium: secondary; includes unverified claims.</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Vision Times</td>
+<td>6 Nov 2026</td>
+<td>Egypt, Malaysia and Brazil on 29 Oct; quotes from the group; not confirmed that one flaw explains all cases.</td>
+<td>Medium-Low: secondary summary.</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Newswav (World of Buzz)</td>
+<td>3 Nov 2026</td>
+<td>Kluang incident and the group's stated motive.</td>
+<td>Low-Medium: aggregator. Its claim about the operator's ownership is not supported elsewhere and is not used.</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>Sarayanews (Arabic)</td>
+<td>30 Oct 2026</td>
+<td>Early report; unnamed security source; no operator named.</td>
+<td>Low-Medium: early, page date metadata inconsistent.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Feneeq News (Arabic)</td>
+<td>29 Oct 2026</td>
+<td>Operator statement: unauthorised breach of one screen, screen stopped, investigation with authorities.</td>
+<td>Medium-Low: smaller outlet; wording is useful.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>The Cairo Report</td>
+<td>29 Oct 2026</td>
+<td>Group says it exploited a software vulnerability affecting advertising screens in several countries.</td>
+<td>Low: only a preview was readable; claim by the group.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sources identified but not used:</strong> the CNN report of 30 October 2026 and the Ahram Online report could not be opened by the tools used (access blocked or page error). They appeared only as titles in search results and are not used as evidence. The Interior Ministry's own statement was not read directly; it is known through S01, S02, S04 and S05.</p>
+<h3 id="a3-s3-3">3.3 Conflicting and uncertain information</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Issue</strong></th>
+<th><strong>Detail</strong></th>
+<th><strong>Handling</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where was the breach?</td>
+<td>The Ministry says the international firm's website was hacked (S01, S05). The operator says an unknown party accessed one of its screens (S02, S10). The sources do not reconcile the two.</td>
+<td>Kept as separate hypotheses (H1, H2). The two accounts may describe the same event from two sides.</td>
+</tr>
+<tr>
+<td>Operator name</td>
+<td>Spelled Al Arabia United (S02, S06), United Arab Advertising Company (S05) and Arabian United (S08).</td>
+<td>Treated as the same operator. Name to be confirmed.</td>
+</tr>
+<tr>
+<td>Cyberattack or other cause</td>
+<td>S02 reports a security source saying authorities were still checking whether it was a cyberattack or another cause; the headline calls it a hack.</td>
+<td>Treated as probable but not confirmed.</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Only S04 gives a duration (a few seconds).</td>
+<td>Marked Low confidence.</td>
+</tr>
+<tr>
+<td>Time of day</td>
+<td>Not reported.</td>
+<td>Timeline uses dates only.</td>
+</tr>
+<tr>
+<td>Ownership claims about the operator</td>
+<td>Appear in one aggregator (S08) without support.</td>
+<td>Excluded.</td>
+</tr>
+<tr>
+<td>Hacker group claims</td>
+<td>Leakers$ says it found thousands of exposed systems in about two hours and reached Iraq and China (S06, S07). Not independently verified.</td>
+<td>Recorded as claims, not facts.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a3-s4">4. Incident Classification</h2>
+<p><strong>Classification.</strong> Unauthorised insertion of content (defacement) into a digital out-of-home advertising system. The sources suggest the content reached the screen through a third-party content-distribution service. This is a classification of the effect of the incident. It is not a finding about how the attacker got access.</p>
+<p>The handbook lists seven possible explanations. They are hypotheses, not established causes. Each was assessed against the published information.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Category</strong></th>
+<th><strong>Assessment against published information</strong></th>
+<th><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unauthorised access</td>
+<td>Stated by the operator (S02, S10) and by the Ministry (S01).</td>
+<td>Supported by statements; not technically confirmed</td>
+</tr>
+<tr>
+<td>Advertising content manipulation</td>
+<td>Matches what was seen on the screen.</td>
+<td>Consistent</td>
+</tr>
+<tr>
+<td>Compromised content management system</td>
+<td>The Ministry says the provider's website was hacked (S01, S05). The group says it exploited content-delivery software (S06, S07).</td>
+<td>Consistent; leading explanation</td>
+</tr>
+<tr>
+<td>Compromised advertising controller</td>
+<td>Operator speaks of access to one of its screens (S02, S10). No controller evidence published.</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>Credential compromise</td>
+<td>General risk for web platforms (S03). No evidence of stolen credentials published.</td>
+<td>Possible; no evidence</td>
+</tr>
+<tr>
+<td>Insider activity</td>
+<td>No source suggests it. Simultaneous display in several countries makes a single local insider less likely.</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Configuration or operational error</td>
+<td>Explicit content on screens in several countries at once is unlikely to be a routine configuration error.</td>
+<td>Unlikely</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a3-s5">5. Digital Evidence Identification</h2>
+<p>The matrix lists the systems that would hold evidence. It is based on how such systems normally work and on the elements named in the sources. A student team cannot collect most of this evidence. Only public material can be collected without authority. All other items must be collected by the operator, the provider or the authorities under proper legal authority.</p>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr>
+<th><strong>Evidence source</strong></th>
+<th><strong>Custodian</strong></th>
+<th><strong>Potential evidence</strong></th>
+<th><strong>Collection requirements</strong></th>
+<th><strong>Preservation</strong></th>
+<th><strong>Forensic value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribution platform (provider's website and servers)</td>
+<td>International provider</td>
+<td>Audit logs, uploads and schedule changes, authentication records, web server and WAF logs, database</td>
+<td>Legal request or court order; cross-border cooperation</td>
+<td>Preservation request at once; export read-only copies; hash</td>
+<td>Very high: shows how content reached the screens</td>
+</tr>
+<tr>
+<td>Display controller / player</td>
+<td>Egyptian operator</td>
+<td>System logs, content playlist, local files, remote-access logs, configuration</td>
+<td>Forensic image of storage; operator consent or warrant</td>
+<td>Do not power-cycle before imaging; write blocker; hash image</td>
+<td>High: shows what was played and from where</td>
+</tr>
+<tr>
+<td>Operator's management accounts</td>
+<td>Operator and provider</td>
+<td>Login times, IP addresses, MFA records, password resets</td>
+<td>Provider log export</td>
+<td>Keep original export; hash</td>
+<td>High: tests credential compromise</td>
+</tr>
+<tr>
+<td>Network devices (router, firewall, ISP)</td>
+<td>Operator, ISP</td>
+<td>Flow records, firewall and VPN logs, DNS logs</td>
+<td>Operator export; ISP request via authority</td>
+<td>Short retention: request immediately</td>
+<td>High: shows inbound and outbound connections</td>
+</tr>
+<tr>
+<td>Content delivery software and vendor records</td>
+<td>Software vendor</td>
+<td>Version, known vulnerabilities, patch history, vendor logs</td>
+<td>Vendor cooperation</td>
+<td>Record versions and hashes</td>
+<td>Medium-High: tests the exposed-software claim</td>
+</tr>
+<tr>
+<td>CCTV and on-site records</td>
+<td>Operator, road authority</td>
+<td>Footage of the screen site, maintenance visits</td>
+<td>Formal request</td>
+<td>Copy original media; hash</td>
+<td>Low-Medium: tests physical access</td>
+</tr>
+<tr>
+<td>Public photos and videos</td>
+<td>Social media users and platforms</td>
+<td>Original files, metadata, upload time, watermark</td>
+<td>Public capture; platform request for originals</td>
+<td>Save copy with URL, time and hash</td>
+<td>Medium: shows content and public timeline</td>
+</tr>
+<tr>
+<td>Social media and Telegram channel</td>
+<td>Platform, authorities</td>
+<td>Posts, timestamps, claims, account data</td>
+<td>Public capture; legal request for account data</td>
+<td>Web archive plus saved copy; hash</td>
+<td>Medium: claims and timing, not proof of cause</td>
+</tr>
+<tr>
+<td>Official statements and case file</td>
+<td>Interior Ministry, Public Prosecution</td>
+<td>Statements, investigation reports</td>
+<td>Official request</td>
+<td>Keep official copy</td>
+<td>High: official facts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a3-s6">6. Evidence Acquisition and Preservation Plan</h2>
+<h3 id="a3-s6-1">6.1 Principles</h3>
+<p>The plan follows the four stages of ISO/IEC 27037 (identification, collection, acquisition and preservation) and NIST SP 800-86. Evidence must be collected only by authorised people, in a way that does not change the original, and with every step recorded. For each item a hash value is calculated when it is collected and again before it is used, so that any change can be detected.</p>
+<p><strong>Chain of custody</strong> is the record of who held the evidence, when, where and why, from collection to presentation. If the chain is broken, the evidence may be challenged or rejected, even if it is genuine. <strong>Integrity</strong> is shown by matching hashes and by showing that the original was not altered. Both are needed for the evidence to be reliable in court.</p>
+<h3 id="a3-s6-2">6.2 Evidence collection plan</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>ID</strong></th>
+<th><strong>Source system and description</strong></th>
+<th><strong>Authorised collection method</strong></th>
+<th><strong>Collected (date/time, investigator)</strong></th>
+<th><strong>Integrity verification</strong></th>
+<th><strong>Storage and preservation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td>Public news articles S01 to S11</td>
+<td>Public web capture (PDF print and saved page)</td>
+<td>8 Dec 2026 (access)</td>
+<td>SHA-256 of each saved file</td>
+<td>Read-only folder; second copy on removable media</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td>Public photos and videos of the screen</td>
+<td>Download from public posts; record URL</td>
+<td>At collection</td>
+<td>SHA-256; keep file metadata</td>
+<td>Read-only folder; original file never edited</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td>Telegram channel posts and claims</td>
+<td>Public screenshots plus web archive</td>
+<td>At collection</td>
+<td>SHA-256 of captures</td>
+<td>Read-only folder</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td>Distribution platform logs</td>
+<td>Preservation request, then log export by the provider under legal authority</td>
+<td>At collection</td>
+<td>Provider hash plus our hash on receipt</td>
+<td>Sealed copy; working copies only</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td>Controller storage image</td>
+<td>Forensic image with a write blocker, E01 format</td>
+<td>At collection</td>
+<td>Acquisition hash and verification hash</td>
+<td>Evidence bag; locked storage</td>
+</tr>
+<tr>
+<td>E-06</td>
+<td>Network and firewall logs</td>
+<td>Operator export, ISP request through the authority</td>
+<td>At collection</td>
+<td>SHA-256</td>
+<td>Read-only folder</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td>Account and authentication records</td>
+<td>Provider export</td>
+<td>At collection</td>
+<td>SHA-256</td>
+<td>Read-only folder</td>
+</tr>
+<tr>
+<td>E-08</td>
+<td>CCTV footage</td>
+<td>Copy of original media on request</td>
+<td>At collection</td>
+<td>SHA-256</td>
+<td>Evidence bag</td>
+</tr>
+</tbody>
+</table></div>
+<p>Items E-01 to E-03 are public material that the team can collect itself. Items E-04 to E-08 are planned requests that need legal authority and were <strong>not</strong> collected for this report. Where a date, time or investigator is left blank, the collection has not yet taken place.</p>
+<h2 id="a3-s7">7. Chain of Custody</h2>
+<p>The following template is to be completed for every item in the collection plan. A new row is added each time the item changes hands or location.</p>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Evidence ID</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>Case reference</td>
+<td>Item hash (SHA-256)</td>
+</tr>
+<tr>
+<td>Collected by (name, role)</td>
+<td>Collection date and time</td>
+</tr>
+<tr>
+<td>Collection location or source</td>
+<td>Condition when collected</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr>
+<th><strong>Entry</strong></th>
+<th><strong>Date and time</strong></th>
+<th><strong>Released by</strong></th>
+<th><strong>Received by</strong></th>
+<th><strong>Purpose</strong></th>
+<th><strong>Signature</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a3-s8">8. Incident Timeline Reconstruction</h2>
+<p>The timeline uses only dates and times that appear in the sources. The exact hour of the incident is not reported, so events on 29 October are ordered by what the sources say, not by clock time.</p>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr>
+<th><strong>Ref</strong></th>
+<th><strong>Date</strong></th>
+<th><strong>Event</strong></th>
+<th><strong>Source</strong></th>
+<th><strong>Confidence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>29 Oct 2026 (time not reported)</td>
+<td>Explicit footage displayed on the 26 July Corridor screen.</td>
+<td>S01, S02, S03, S05</td>
+<td>High (date); Low (time)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>29 Oct 2026</td>
+<td>Videos filmed by drivers spread on social media; the Telegram-linked watermark is noted.</td>
+<td>S02, S03, S06</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>29 Oct 2026</td>
+<td>Operator says it detected unauthorised access, stopped the screen and began an investigation with authorities.</td>
+<td>S02, S10</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>29 Oct 2026, evening</td>
+<td>Interior Ministry statement published: unauthorised broadcast detected; provider's website compromised; legal procedures started. Published 21:46 (S05) and 22:12 (S03).</td>
+<td>S03, S05</td>
+<td>High</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>29 Oct 2026</td>
+<td>Hacker group gives an interview to The Cairo Report and claims a vulnerability in LED display software.</td>
+<td>S07, S11</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>30 Oct 2026</td>
+<td>Local authorities order digital screens shut; prosecution referral expected.</td>
+<td>S04</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>31 Oct 2026</td>
+<td>Gulf News update: authorities still checking authenticity of the video and whether a cyberattack caused it.</td>
+<td>S02</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>3 Nov 2026</td>
+<td>Reports on Kluang, Malaysia (eight screens) and on the group's claimed motive.</td>
+<td>S06, S08</td>
+<td>Medium-Low</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>6 Nov 2026</td>
+<td>Report on the Brazil (Campo Maior) incident and the group's claims.</td>
+<td>S07</td>
+<td>Medium-Low</td>
+</tr>
+</tbody>
+</table></div>
+<p>The figure summarises the table above on a date axis, with T1 to T4 grouped on 29 October 2026 because the sources do not give clock times for them.</p>
+<figure><img alt="Reconstructed incident timeline (public reporting)" loading="lazy" src="./media/a34_67ed2544b6905b4dd99818d1ffd9b50e5aca4c6e.png"/><figcaption>Figure 1: Reconstructed incident timeline (public reporting)</figcaption></figure>
+<p><strong>Uncertainties.</strong> (1) The time of the incident and how long the content was shown are not known. (2) The order of the operator's statement and the Ministry's statement on 29 October is not known. (3) The reports of Malaysia and Brazil say 29 October, but none of the sources proves the incidents happened at the same moment. (4) Some page dates in the sources are inconsistent (for example S09), so the earliest and latest dates should be rechecked against live pages.</p>
+<h2 id="a3-s9">9. Technical Hypothesis Analysis</h2>
+<p>Five possible explanations were developed. None is confirmed. A hypothesis should be called confirmed only when forensic evidence supports it and contradicting evidence is excluded.</p>
+<h4 id="a3-h1-compromise-of-the-international-conte">H1: Compromise of the international content-distribution platform</h4>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>An attacker gains access to the provider's web platform, by exploiting a web vulnerability or by logging in with stolen credentials, and uploads or schedules the footage for several customers' screens.</td>
+</tr>
+<tr>
+<td>Supporting evidence</td>
+<td>The Ministry's attribution (S01, S05). Simultaneous display in several countries (S01, S06). Same media file hash on screens in different countries. Platform audit logs showing an unauthorised upload or schedule change.</td>
+</tr>
+<tr>
+<td>Contradicting evidence</td>
+<td>Platform logs showing the content was uploaded by a legitimate user. Footage that was not delivered through the platform.</td>
+</tr>
+<tr>
+<td>Systems and logs to examine</td>
+<td>Platform web server, application and database logs; WAF logs; admin and API authentication logs; file upload records; cloud or hosting audit logs.</td>
+</tr>
+<tr>
+<td>Additional information needed</td>
+<td>Name of the provider; platform software and version; which customers were affected; log retention.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="a3-h2-exploitation-of-vulnerable-led-displa">H2: Exploitation of vulnerable LED display control software exposed to the internet</h4>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>The attacker scans the internet for display controllers or content software with exposed management interfaces, then exploits a flaw in the software to push content directly to each controller.</td>
+</tr>
+<tr>
+<td>Supporting evidence</td>
+<td>The group's claim (S06, S07, S11). The operator's statement of unauthorised access to its screen (S02). A controller management interface reachable from outside the network. A known vulnerability in the installed version.</td>
+</tr>
+<tr>
+<td>Contradicting evidence</td>
+<td>All affected screens receiving content only through the provider's platform. No inbound connections from unknown addresses in controller or firewall logs.</td>
+</tr>
+<tr>
+<td>Systems and logs to examine</td>
+<td>Controller operating system and application logs; firewall and NAT logs; remote-access logs; installed software versions; vulnerability scan of the controller by the authorised team.</td>
+</tr>
+<tr>
+<td>Additional information needed</td>
+<td>Name and version of the software; vendor advisories; exposure of the controller to the internet.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="a3-h3-credential-compromise-of-a-platform-o">H3: Credential compromise of a platform or operator account</h4>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>An attacker uses stolen, reused or weak credentials (no multi-factor authentication) to log in as a legitimate user and publish content.</td>
+</tr>
+<tr>
+<td>Supporting evidence</td>
+<td>Logins from unusual locations or devices; password reset or MFA changes before the incident; credentials appearing in leaks; the 2016 Jakarta case where login details were reportedly exposed (S06).</td>
+</tr>
+<tr>
+<td>Contradicting evidence</td>
+<td>All logins from usual locations with MFA; no credential exposure found.</td>
+</tr>
+<tr>
+<td>Systems and logs to examine</td>
+<td>Authentication and session logs; identity provider logs; password and MFA change history; leaked-credential checks.</td>
+</tr>
+<tr>
+<td>Additional information needed</td>
+<td>Account list, authentication method, password policy, MFA status.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="a3-h4-compromise-of-a-remote-management-cha">H4: Compromise of a remote-management channel used by the operator or provider</h4>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>The attacker reaches the controller through remote tools such as RDP, VNC, AnyDesk or TeamViewer, or through a weak VPN. S03 lists such tools as general examples only.</td>
+</tr>
+<tr>
+<td>Supporting evidence</td>
+<td>Remote-tool sessions at the incident time from unknown IP addresses; remote tools exposed to the internet.</td>
+</tr>
+<tr>
+<td>Contradicting evidence</td>
+<td>No remote tool installed or in use; remote sessions only from known addresses.</td>
+</tr>
+<tr>
+<td>Systems and logs to examine</td>
+<td>Remote-tool session logs; VPN and firewall logs; Windows event logs on the controller.</td>
+</tr>
+<tr>
+<td>Additional information needed</td>
+<td>Which remote-access tools were installed and who used them.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="a3-h5-insider-misuse-or-operational-error">H5: Insider misuse or operational error</h4>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>A person with legitimate access, or an operator mistake, causes the content to be scheduled. This is the least likely explanation given the multi-country effect.</td>
+</tr>
+<tr>
+<td>Supporting evidence</td>
+<td>Content created or approved by a named internal user; no external intrusion indicators.</td>
+</tr>
+<tr>
+<td>Contradicting evidence</td>
+<td>Same content on screens in several countries; no internal user linked to the upload.</td>
+</tr>
+<tr>
+<td>Systems and logs to examine</td>
+<td>Content approval records; user activity logs; HR and access lists.</td>
+</tr>
+<tr>
+<td>Additional information needed</td>
+<td>Roles and approval workflow of the operator and the provider.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a3-s9-1">9.1 Comparison</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Hypothesis</strong></th>
+<th><strong>Fit with published information</strong></th>
+<th><strong>Key evidence that would decide it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 Platform compromise</td>
+<td>Best fit: matches the Ministry statement and the multi-country effect</td>
+<td>Platform upload and authentication logs</td>
+</tr>
+<tr>
+<td>H2 Exposed display software</td>
+<td>Partly fit: matches the group's claim and the operator statement</td>
+<td>Controller logs and software version</td>
+</tr>
+<tr>
+<td>H3 Credential compromise</td>
+<td>Possible: no evidence published</td>
+<td>Authentication logs, leak checks</td>
+</tr>
+<tr>
+<td>H4 Remote-management channel</td>
+<td>Possible: no evidence published</td>
+<td>Remote-access and VPN logs</td>
+</tr>
+<tr>
+<td>H5 Insider or error</td>
+<td>Weak fit</td>
+<td>Content approval and user activity logs</td>
+</tr>
+</tbody>
+</table></div>
+<p>H1 and H2 may both be true, for example if the platform itself runs vulnerable display software. Only log and image analysis can separate them.</p>
+<h2 id="a3-s10">10. Investigation Findings</h2>
+<h3 id="a3-s10-1">10.1 Established incident facts</h3>
+<ul>
+<li><p>Explicit footage appeared on a roadside digital advertising screen on the 26 July Corridor in Giza on 29 October 2026. </p></li>
+<li><p>The Interior Ministry attributed the incident to a cyberattack on an international advertising provider's website and said the footage appeared on screens in several countries. </p></li>
+<li><p>The operator reported unauthorised access to one of its screens, stopped the screen and suspended broadcasts. </p></li>
+<li><p>The screen was not located inside the 6th of October District by any source. It was on the road that leads towards 6th of October City. </p></li>
+</ul>
+<h3 id="a3-s10-2">10.2 Identified digital evidence</h3>
+<p>Public material is available (news reports, social media videos, the group's Telegram claims). Platform logs, controller storage, network logs, account records and CCTV have been identified as the evidence needed (Section 5), but they were not available to the team.</p>
+<h3 id="a3-s10-3">10.3 Potential attack vectors</h3>
+<p>H1, a compromise of the content-distribution platform, is the explanation most consistent with the official attribution. H2, H3 and H4 remain possible. H5 is unlikely. No vector is confirmed.</p>
+<h3 id="a3-s10-4">10.4 Assessment of the claims</h3>
+<p>The Leakers$ statements (thousands of exposed systems found in about two hours, access in Iraq and China, a political message) are reported only. The group has not provided enough technical evidence (S07), and a claim of responsibility is not proof of the method or of the extent of access.</p>
+<h2 id="a3-s11">11. Evidence Gaps and Limitations</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Gap or limitation</strong></th>
+<th><strong>Effect</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No logs, images or network captures were provided</td>
+<td>No Autopsy, FTK Imager or Wireshark analysis could be done, so no technical conclusion about the cause is possible.</td>
+</tr>
+<tr>
+<td>The provider and software are not named</td>
+<td>Vendor and platform checks cannot be planned in detail.</td>
+</tr>
+<tr>
+<td>Time of day and duration unknown</td>
+<td>The timeline cannot be placed on a clock-time scale.</td>
+</tr>
+<tr>
+<td>Ministry statement read through media only</td>
+<td>Wording may be summarised or translated.</td>
+</tr>
+<tr>
+<td>Two sources not accessible (CNN, Ahram Online)</td>
+<td>Their content was not used.</td>
+</tr>
+<tr>
+<td>Several pages served as stored copies</td>
+<td>Wording on the live pages may have changed.</td>
+</tr>
+<tr>
+<td>Original videos not collected</td>
+<td>Content, watermark and metadata could not be examined.</td>
+</tr>
+<tr>
+<td>Legal authority needed for most evidence</td>
+<td>Only public material could be collected by a student team.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a3-s12">12. Security Recommendations</h2>
+<p>All items below are recommendations. They follow from the hypotheses and from the general risks described in S03, and they are not findings about what failed in this incident.</p>
+<h3 id="a3-for-operators-of-digital-screens">For operators of digital screens</h3>
+<ul>
+<li><p>Require multi-factor authentication and strong, unique passwords for every management account.</p></li>
+<li><p>Do not expose management interfaces to the internet. Use a VPN or allow-listed addresses.</p></li>
+<li><p>Keep controller and content software patched and keep an inventory of versions.</p></li>
+<li><p>Place screen controllers on a separate network from administrative systems.</p></li>
+<li><p>Add a content approval step, so that new or changed media is checked by a second person before it plays.</p></li>
+<li><p>Keep logs of uploads, logins and playlist changes for long enough to investigate, and send them to a central log store.</p></li>
+<li><p>Prepare an incident plan with an emergency stop for all screens and a contact list for the provider and the authorities.</p></li>
+</ul>
+<h3 id="a3-for-content-distribution-providers">For content-distribution providers</h3>
+<ul>
+<li><p>Run regular vulnerability testing and secure development checks on the web platform.</p></li>
+<li><p>Apply per-customer access control and monitor for unusual uploads or logins.</p></li>
+<li><p>Sign or hash approved content so that controllers can refuse unapproved files.</p></li>
+<li><p>Tell affected customers and authorities quickly, and preserve logs when a breach is suspected.</p></li>
+</ul>
+<h3 id="a3-for-the-investigation">For the investigation</h3>
+<ul>
+<li><p>Send preservation requests to the provider, operator and ISP at once, because network and platform logs are often kept for a short time.</p></li>
+<li><p>Image the controller storage with a write blocker before any restart or clean-up.</p></li>
+<li><p>Collect the original social media videos and their metadata.</p></li>
+<li><p>Examine platform and controller logs for the same file and the same time window across the affected countries.</p></li>
+</ul>
+<h2 id="a3-s13">13. Conclusion</h2>
+<p>The incident reported on 29 October 2026 is a case of unauthorised content appearing on a roadside advertising screen on the 26 July Corridor in Giza. Officials link it to a hack of an international advertising provider's website, and the same material is reported on screens in other countries. The operator describes unauthorised access to one of its screens. The two accounts have not been reconciled in public.</p>
+<p>This investigation gathered and rated public sources, classified the incident, identified where evidence would be held, planned how it should be collected and preserved, rebuilt a dated timeline and developed five hypotheses. Without logs, images or captures, the cause cannot be confirmed. The next steps are preservation requests and examination of platform and controller logs by an authorised investigator.</p>
+<h2 id="a3-s14">14. References</h2>
+<p>S01. Egyptian Streets, "Digital Billboard Hack Causes Inappropriate Footage to Appear in Giza", 30 October 2026. https://egyptianstreets.com/2026/10/30/digital-billboard-hack-causes-inappropriate-footage-to-appear-in-giza/</p>
+<p>S02. Gulf News (Huda Ata), "Pornographic footage appears on highway billboard after international platform hacked", updated 31 October 2026. https://gulfnews.com/world/mena/hackers-broadcast-pornographic-footage-on-highway-billboard-1.500730781</p>
+<p>S03. Cairo Mubasher (Arabic), article on the spread of the advertising screen hack to several countries, 29 October 2026. https://www.cairomubasher.com/247649</p>
+<p>S04. Al-Araby Al-Jadeed (Arabic), article on the advertising screen hack on the 26 July Axis, 30 October 2026. https://alaraby.com/news/%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%B4%D8%A7%D8%B4%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%83%D9%8A%D9%81-%D8%B8%D9%87%D8%B1%D8%AA-%D9%85%D8%B4%D8%A7%D9%87%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%84%D8%A7%D8%A6%D9%82%D8%A9-%D8%B9%D9%84%D9%89-%D9%85%D8%AD%D9%88%D8%B1-26-%D9%8A%D9%88%D9%84%D9%8A%D9%88</p>
+<p>S05. SEE News (Sada Elbalad English), "Egypt Reveals International Cyberattack Behind Giza Billboard Incident", 29 October 2026. https://see.news/egypt-reveals-international-cyberattack-behind-giza-billboard-incident</p>
+<p>S06. IBTimes UK (John Tan), "Advertisement Billboard Reportedly Hacked To Display Porn Video on a Highway in Egypt", 3 November 2026. https://www.ibtimes.co.uk/egypt-billboard-hacked-international-cyberattack-1829817</p>
+<p>S07. Vision Times (Todd Crawford), "Hackers Take Over Digital Billboards in Multiple Countries in Bizarre Cyberattack", 6 November 2026. https://www.visiontimes.com/2026/11/06/hackers-take-over-digital-billboards-in-multiple-countries-in-bizarre-cyberattack.html</p>
+<p>S08. Newswav (from World of Buzz), "Hackers Behind Kluang LED Billboard Breach Finally Reveal Why They Did It", 3 November 2026. https://newswav.com/article/hackers-behind-kluang-led-billboard-breach-finally-reveal-why-they-did-it-A2611_JEDzEg</p>
+<p>S09. Sarayanews (Arabic), article on the hacked advertising board in Egypt, 30 October 2026. https://www.sarayanews.com/article/1117626/%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D9%84%D9%88%D8%AD%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9-%D9%88%D8%A8%D8%AB-%D9%85%D8%B4%D8%A7%D9%87%D8%AF-%D8%A5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1</p>
+<p>S10. Feneeq News (Arabic), article on the video on the 26 July Axis screen and the operating company's comment, 29 October 2026. https://feneeqnews.com/ar/?p=251770</p>
+<p>S11. The Cairo Report, "Egypt billboard hack raises questions for intelligence-linked operator", 29 October 2026 (preview only). https://www.cairoreport.org/p/egypt-brazil-iraq-billboard-hack</p>
+<p>ISO/IEC 27037:2012, Guidelines for identification, collection, acquisition and preservation of digital evidence.</p>
+<p>Kent, K., Chevalier, S., Grance, T. and Dang, H. Guide to Integrating Forensic Techniques into Incident Response, NIST SP 800-86, 2006.</p>
+<p>NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management, 2025.</p>
+<p>Faculty of Artificial Intelligence, Cybersecurity Department. Digital Forensics Student Activity Handbook, Activity 3.</p>
+<p>Note: The headline of S11 contains a claim about the operator that is not supported by any other source reviewed, and that claim is not used in this report.</p>
+<h2 id="a3-s15">15. Appendices</h2>
+<h3 id="a3-appendix-a-handbook-expected-outputs-and">Appendix A: Handbook expected outputs and where they are in this report</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>No.</strong></th>
+<th><strong>Expected output</strong></th>
+<th><strong>Location</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Incident background and information-gathering report</td>
+<td>Sections 2 and 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Source register and reliability assessment</td>
+<td>Section 3.2 and 3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Incident classification</td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Digital evidence identification matrix</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Evidence collection and preservation plan</td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Chain-of-custody template</td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Chronological incident timeline</td>
+<td>Section 8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Technical hypothesis analysis</td>
+<td>Section 9</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Digital forensic investigation report</td>
+<td>Sections 1 to 14</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Team presentation</td>
+<td>Not part of this document</td>
+</tr>
+</tbody>
+</table></div></article>
+    </div>
+  </section>
+
+  <section class="activity" id="act-4">
+    <div class="wrap">
+      <div class="act-head"><span class="kick"><b>Activity 4</b>Digital Forensics</span><h2>Storage Media Sanitization Based on NIST SP 800-88</h2></div>
+      <details class="contents"><summary>Contents</summary><ol><li><a href="#a4-s1">1. Introduction and Scope</a></li><li><a href="#a4-s2">2. NIST SP 800-88 Technical Review</a></li><li><a href="#a4-s3">3. Comparison of Clear, Purge and Destroy</a></li><li><a href="#a4-s4">4. Storage Media Classification</a></li><li><a href="#a4-s5">5. Method Selection and Justification</a></li><li><a href="#a4-s6">6. Practical Sanitization Implementation</a></li><li><a href="#a4-s7">7. Verification and Validation</a></li><li><a href="#a4-s8">8. Media Sanitization Certificate / Record</a></li><li><a href="#a4-s9">9. Conclusion</a></li><li><a href="#a4-s10">10. References</a></li></ol></details>
+      <article class="report"><h3 class="kicker">Submission Cover Page</h3>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Faculty</td>
+<td>Faculty of Artificial Intelligence</td>
+</tr>
+<tr>
+<td>Department</td>
+<td>Cybersecurity Department</td>
+</tr>
+<tr>
+<td>Course</td>
+<td>Digital Forensics</td>
+</tr>
+<tr>
+<td>Activity Number</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Activity Title</td>
+<td>Storage Media Sanitization Based on NIST SP 800-88</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="kicker">Student/Team Information</h3>
+<div class="student-line"><strong>Hana Ahmed Elsherif</strong><span class="sid">Student ID: 245032</span></div>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td>Instructor</td>
+<td>Dr Ali Allam</td>
+</tr>
+<tr>
+<td>Submission Date</td>
+<td>8 December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="kicker">Declaration</h3>
+<p>We confirm that this submission represents our own academic work. All external resources, references, datasets, and tools used have been appropriately acknowledged.</p>
+<p class="callout">Student Signature(s): ....................................</p>
+<p class="callout">Report Title: Storage Media Sanitization Based on NIST SP 800-88</p>
+<h2 id="a4-s1">1. Introduction and Scope</h2>
+<p>This report reviews the media sanitization requirements of NIST SP 800-88, compares the Clear, Purge and Destroy methods, selects methods for three types of storage media, describes the sanitization procedure, and explains how the result is verified, validated and recorded.</p>
+<p><strong>Revision used.</strong> NIST SP 800-88 Rev. 2, *Guidelines for Media Sanitization*, by Ramaswamy Chandramouli and Eric Hibbard, published 26 September 2025. It replaces Rev. 1 of 17 December 2014. The handbook asks students to document the revision used, and Rev. 2 is used throughout this report.</p>
+<p><strong>What this report contains and what it does not.</strong> The standards review, the comparison, the media classification, the decision matrix, the procedure, the verification method and the sanitization record are covered. The hands-on part is a Clear and verify test on a test disk image, reported with its real log (Section 6.3). Sanitizing physical devices is outside the scope of this report, so no results for physical media are claimed.</p>
+<h2 id="a4-s2">2. NIST SP 800-88 Technical Review</h2>
+<h3 id="a4-s2-1">2.1 Purpose</h3>
+<p>Media sanitization makes target data on storage media infeasible to access for a given level of effort. The guide helps an organization build a sanitization program, with techniques and controls matched to the sensitivity of its information, for media that is being reused, recycled or disposed of. </p>
+<h3 id="a4-s2-2">2.2 Media categories</h3>
+<p>Rev. 2 uses the term *information storage media* (ISM) and covers logical storage as well as physical devices. The media in this activity are a hard disk drive (HDD, magnetic), a solid-state drive (SSD, flash) and a USB flash drive (flash). The technology matters because magnetic and flash media behave differently when overwritten or degaussed. </p>
+<h3 id="a4-s2-3">2.3 Sanitization outcomes</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Outcome</strong></th>
+<th><strong>Definition in SP 800-88 Rev. 2 (Section 3.1)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear</td>
+<td>Applies logical techniques to sanitize data in all user-addressable storage locations. Not appropriate for hard copy.</td>
+</tr>
+<tr>
+<td>Purge</td>
+<td>Makes recovery of target data infeasible using state-of-the-art techniques, while keeping the media in a potentially reusable state.</td>
+</tr>
+<tr>
+<td>Destroy</td>
+<td>Renders target data recovery infeasible using state-of-the-art laboratory techniques and leaves the media unusable for storing data.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a4-s2-4">2.4 Sanitization techniques</h3>
+<ul>
+<li><p><strong>Overwrite (Clear):</strong> standard read and write commands write a fixed pattern to every user-addressable location. A single pass is normally enough; multi-pass overwriting is unnecessary and can shorten the life of flash media (FAQ Q6).</p></li>
+<li><p><strong>Cryptographic erase (Purge):</strong> sanitizes the keys that were used to encrypt the data, so the encrypted data cannot be read. It requires that no sensitive data was ever stored on the media in plaintext before the keys were set up (Section 3.2).</p></li>
+<li><p><strong>Dedicated sanitize commands (Purge):</strong> commands built into the device, such as secure erase or sanitize commands. Rev. 2 refers to IEEE 2883 for the technique details.</p></li>
+<li><p><strong>Degaussing:</strong> a magnetic purge technique that should not be used on non-magnetic media such as SSDs (Section 3.1.1 and FAQ Q8).</p></li>
+<li><p><strong>Physical destruction (Destroy):</strong> disintegration, incineration, melting, pulverizing or shredding. For non-magnetic media such as SSDs, incineration is preferred, and shredding and pulverizing are ineffective for medium- and high-security data because of data density (FAQ Q10, Q11).</p></li>
+</ul>
+<h3 id="a4-s2-5">2.5 Verification and validation</h3>
+<p>Rev. 2 treats sanitization assurance as two steps. <strong>Verification</strong> (Section 4.5.1) inspects the results to confirm that the technique completed successfully, without technical errors or anomalies. <strong>Validation</strong> (Section 4.5.2) is a decision, made by the organization after reviewing the verification data against the sensitivity of the data, to approve the sanitization as effective or reject it. </p>
+<h3 id="a4-s2-6">2.6 Documentation</h3>
+<p>A certificate of sanitization should be completed for each media item that has been sanitized (Section 4.6 and Appendix C). The fields include manufacturer, model, serial number, media type, sanitization method and technique, tool and version, verification method, and the details of the verifier and the validator. </p>
+<h3 id="a4-s2-7">2.7 Decision principle</h3>
+<p>The decision process is based on the confidentiality of the information rather than on the type of media. The media type then decides which technique can be used (Section 4.3). </p>
+<h3 id="a4-s2-8">2.8 What changed from Rev. 1 to Rev. 2</h3>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Area</strong></th>
+<th><strong>Change in Rev. 2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus</td>
+<td>Centres on an enterprise sanitization program rather than on hands-on, media-specific tables.</td>
+</tr>
+<tr>
+<td>Standards alignment</td>
+<td>Better aligned with SP 800-53 and ISO/IEC 27040.</td>
+</tr>
+<tr>
+<td>Technique details</td>
+<td>Apart from cryptographic erase, tool and technique details are replaced with references to IEEE 2883, NSA specifications or an organization-approved standard.</td>
+</tr>
+<tr>
+<td>Cryptographic erase</td>
+<td>Expanded guidance on key types, a dedicated section, key sanitization based on ISO/IEC 19790 zeroization, and externally managed keys.</td>
+</tr>
+<tr>
+<td>Vendor trust</td>
+<td>Addresses how to establish trust in a vendor's Clear and Purge implementations.</td>
+</tr>
+<tr>
+<td>Assurance</td>
+<td>Introduces verification and validation as two steps and a decision flow.</td>
+</tr>
+<tr>
+<td>Shredding and pulverizing</td>
+<td>FAQ notes that IEEE 2883 deprecates these as destruction methods for modern HDDs and SSDs.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a4-s3">3. Comparison of Clear, Purge and Destroy</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Method</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Intended outcome</strong></th>
+<th><strong>Typical application</strong></th>
+<th><strong>Limitations</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear</td>
+<td>Logical sanitization with supported techniques, such as overwriting with standard commands.</td>
+<td>Prevent recovery through standard interfaces.</td>
+<td>Media intended for reuse inside the same organization.</td>
+<td>Reaches only user-addressable locations. Hidden or reallocated areas are not overwritten. On SSDs, wear levelling and over-provisioning mean overwriting gives very little protection. (Section 3.1.1).</td>
+</tr>
+<tr>
+<td>Purge</td>
+<td>More robust techniques: cryptographic erase, device sanitize or secure-erase commands.</td>
+<td>Make recovery infeasible using state-of-the-art laboratory techniques, and keep the media reusable.</td>
+<td>Higher-sensitivity data, and SSDs and flash media.</td>
+<td>Depends on the device implementing the command correctly, so trust in the vendor matters. Cryptographic erase needs a prior state where no sensitive data was stored in plaintext. Degaussing fails on flash media. </td>
+</tr>
+<tr>
+<td>Destroy</td>
+<td>Physical destruction of the media.</td>
+<td>Prevent future use and data recovery.</td>
+<td>Media that cannot be safely reused, or the highest-sensitivity data.</td>
+<td>Media is lost. Shredding and pulverizing are ineffective for medium and high sensitivity data on high-density media. Needs safety controls and, for SSDs, incineration. (FAQ Q10, Q11).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a4-s4">4. Storage Media Classification</h2>
+<p>The table covers an HDD, an SSD and a USB flash drive. Scenarios and proposed methods are assumptions because no specific devices were sanitized for this report.</p>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>HDD</strong></th>
+<th><strong>SSD</strong></th>
+<th><strong>USB flash drive</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manufacturer and model</td>
+<td>Generic HDD (not tied to a specific device)</td>
+<td>HFM001TD3JX013N (NVMe SSD; the HFM series is made by SK hynix)</td>
+<td>Generic USB flash drive (not tied to a specific device)</td>
+</tr>
+<tr>
+<td>Storage capacity</td>
+<td>Not specified</td>
+<td>1,024,209,543,168 bytes (about 1 TB)</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>SATA or SAS (typical)</td>
+<td>NVMe (reported by Windows)</td>
+<td>USB</td>
+</tr>
+<tr>
+<td>Media technology</td>
+<td>Magnetic platters</td>
+<td>NAND flash with a controller</td>
+<td>NAND flash with a controller</td>
+</tr>
+<tr>
+<td>Data sensitivity scenario</td>
+<td>Retired lab computer drive that held course projects and student work. Moderate.</td>
+<td>Laptop SSD that held staff and student personal data and will be redeployed. Moderate to high.</td>
+<td>Flash drive used to share exercise files. Low to moderate.</td>
+</tr>
+<tr>
+<td>Proposed method</td>
+<td>Clear by full overwrite for reuse. Purge by ATA Secure Erase if the data is more sensitive.</td>
+<td>Purge: cryptographic erase or the device's secure-erase or sanitize command.</td>
+<td>Clear by full overwrite if reuse is needed. Destroy if the data is sensitive and the drive has no sanitize command.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The PowerShell output below identifies the SSD used as the example in the SSD column: Get-PhysicalDisk reports the model HFM001TD3JX013N as an SSD on the NVMe bus with a size of 1,024,209,543,168 bytes, and Get-Disk lists it as disk number 0 with a GPT partition style. This screenshot is for identification only. Windows lists a single physical disk, which is the computer's own drive, so it was not sanitized and no sanitization result is claimed for it.</p>
+<figure><img alt="PowerShell output identifying the NVMe SSD (disk 0)" loading="lazy" src="./media/a34_89f980bad5e904c638f7ff2b2e5f3c956dcc0234.png"/><figcaption>Figure 1: PowerShell output identifying the NVMe SSD (disk 0)</figcaption></figure>
+<h2 id="a4-s5">5. Method Selection and Justification</h2>
+<p>The decision follows Section 4.3 of the standard: first the confidentiality of the data, then the media technology, then what the media is used for next. The flow below was drawn for this report from those principles.</p>
+<p>The flow starts with the classification of the data. Low sensitivity with reuse leads to Clear, moderate or high sensitivity with reuse leads to Purge, and the highest sensitivity or media that cannot be sanitized reliably leads to Destroy. Every route ends in verification, validation and documentation.</p>
+<figure><img alt="Sanitization decision flow used in this report" loading="lazy" src="./media/a34_df403e45faffd738f09184ab5d8b70babc822c2a.png"/><figcaption>Figure 2: Sanitization decision flow used in this report</figcaption></figure>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr>
+<th><strong>Criterion</strong></th>
+<th><strong>HDD</strong></th>
+<th><strong>SSD</strong></th>
+<th><strong>USB flash drive</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data sensitivity</td>
+<td>Moderate</td>
+<td>Moderate to high</td>
+<td>Low to moderate</td>
+</tr>
+<tr>
+<td>Storage technology</td>
+<td>Magnetic. Overwriting reaches the data area. Degaussing possible but destroys the drive.</td>
+<td>Flash with wear levelling and over-provisioning. Overwriting cannot reach all cells. Degaussing is ineffective.</td>
+<td>Flash. Same limits as an SSD, often without sanitize commands.</td>
+</tr>
+<tr>
+<td>Intended reuse</td>
+<td>Reuse in the lab</td>
+<td>Redeploy to another user</td>
+<td>Reuse for exercises</td>
+</tr>
+<tr>
+<td>Applicable techniques</td>
+<td>Single-pass overwrite (Clear); ATA Secure Erase (Purge)</td>
+<td>Cryptographic erase, ATA Secure Erase, NVMe sanitize or format with secure erase (Purge)</td>
+<td>Full overwrite (Clear); physical destruction</td>
+</tr>
+<tr>
+<td>Manufacturer support</td>
+<td>Secure Erase is supported by most SATA drives</td>
+<td>Most self-encrypting SSDs support cryptographic erase</td>
+<td>Varies; many drives have no sanitize command</td>
+</tr>
+<tr>
+<td>Verification capability</td>
+<td>Full read-back and forensic search are practical</td>
+<td>Read-back reaches only logical space. Device status and tool report are needed</td>
+<td>Read-back of logical space</td>
+</tr>
+<tr>
+<td><strong>Selected method</strong></td>
+<td><strong>Clear</strong>, or <strong>Purge</strong> if the data is more sensitive</td>
+<td><strong>Purge</strong></td>
+<td><strong>Clear</strong> for low sensitivity; <strong>Destroy</strong> otherwise</td>
+</tr>
+<tr>
+<td>Justification</td>
+<td>Overwriting is effective on magnetic media, and the data is moderate and the drive is reused. A single pass is enough.</td>
+<td>The standard says overwriting gives little protection on flash with over-provisioning, and degaussing does not work on flash. A device-level purge is needed.</td>
+<td>Overwriting is acceptable for low-risk data. Without a sanitize command, purge is not possible, so destruction is the fallback for sensitive data.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a4-s6">6. Practical Sanitization Implementation</h2>
+<h3 id="a4-s6-1">6.1 Safety and authorisation</h3>
+<ul>
+<li><p>Use only media approved by the instructor. Never sanitize personal, university production or evidence-bearing storage.</p></li>
+<li><p>Confirm that the device contains no data that must be kept, and take a backup first if there is any doubt.</p></li>
+<li><p>Double-check the device name before running a command. A command aimed at the wrong disk destroys its data.</p></li>
+<li><p>Physical destruction is only discussed or demonstrated under institutional safety procedures.</p></li>
+</ul>
+<h3 id="a4-s6-2">6.2 Procedure</h3>
+<ol type="1">
+<li><p>Identify the storage device (label, model, serial number, interface).</p></li>
+<li><p>Record its technical information with a disk inspection tool.</p></li>
+<li><p>Check that it holds no data that must be retained.</p></li>
+<li><p>Document the initial condition, for example capacity, partitions and a hash if appropriate.</p></li>
+<li><p>Select the sanitization technique using the decision matrix in Section 5.</p></li>
+<li><p>Run the approved sanitization procedure.</p></li>
+<li><p>Record the tool, its configuration and the execution details.</p></li>
+<li><p>Capture screenshots and logs.</p></li>
+<li><p>Document any warnings or errors, then verify and record the result (Section 7).</p></li>
+</ol>
+<p>Example commands for approved test media are listed below. They are based on common tool documentation. Check each command against the manufacturer's documentation, and replace the device name with the verified one.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Media</strong></th>
+<th><strong>Technique</strong></th>
+<th><strong>Example command (Linux unless stated)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HDD, SSD, USB</td>
+<td>Clear: full overwrite with zeros</td>
+<td>dd if=/dev/zero of=/dev/sdX bs=1M status=progress (Windows: diskpart, select disk N, clean all)</td>
+</tr>
+<tr>
+<td>SATA HDD or SSD</td>
+<td>Purge: ATA Secure Erase</td>
+<td>hdparm --user-master u --security-set-pass pass /dev/sdX, then hdparm --user-master u --security-erase pass /dev/sdX</td>
+</tr>
+<tr>
+<td>NVMe SSD</td>
+<td>Purge: format with secure erase, or sanitize</td>
+<td>nvme format /dev/nvmeXn1 --ses=1 (user data erase) or --ses=2 (cryptographic erase); nvme sanitize /dev/nvmeX --sanact=2</td>
+</tr>
+<tr>
+<td>Self-encrypting drive</td>
+<td>Purge: cryptographic erase</td>
+<td>Vendor tool or the drive's own cryptographic-erase command</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a4-s6-3">6.3 Clear and verify test on a test disk image</h3>
+<p>The test media is a 64 MiB file-backed disk image (an ext4 file system) holding test files that contain a known marker text (CONFIDENTIAL-MARKER-7F3A). The test ran on 8 December 2026 between 00:44:05 and 00:44:06 EET, with GNU dd 9.4 on Linux. The log below is the real output.</p>
+<p>The test shows the method (identify, record, Clear, verify). It does not replace work on a physical drive, which has hidden areas, remapped sectors and wear levelling that an image does not have.</p>
+<p><strong>Test log</strong></p>
+<pre class="code"><code>### Demonstration log - virtual test media (file-backed disk image)
+Start: 2026-12-08 00:44:05 EET
+$ dd if=/dev/zero of=test_media.img bs=1M count=64 status=none
+$ mke2fs -q -F -t ext4 -d seed test_media.img # create file system with test files
+$ ls -l test_media.img
+67108864 test_media.img
+--- STEP 1: identify device and record initial state
+$ file test_media.img
+test_media.img: Linux rev 1.0 ext4 filesystem data, UUID=80c2bf55-0b44-4704-be71-2ab30abcff97 (extents) (64bit
+$ sha256sum test_media.img # initial hash
+17a94ba42016cc0b53fccbee43a22e37aaefb8a4499cb9deef8120d345805869 test_media.img
+$ grep -c -a "CONFIDENTIAL-MARKER-7F3A" test_media.img # marker lines found in raw image
+2001
+--- STEP 2: ordinary delete (file removed, data not sanitized)
+$ debugfs -w -R "rm /records.txt" test_media.img
+$ grep -c -a "CONFIDENTIAL-MARKER-7F3A" test_media.img # data still recoverable after delete
+2001
+--- STEP 3: Clear - single-pass overwrite of every user-addressable byte with zeros
+$ dd if=/dev/zero of=test_media.img bs=1M count=64 conv=notrunc status=none
+exit status: 0
+--- STEP 4: verification
+$ ls -l test_media.img
+67108864 test_media.img
+$ cmp test_media.img /dev/zero # full read-back; only the "EOF on test_media.img" message means all bytes are zero
+cmp: EOF on test_media.img after byte 67108864, in line 1
+$ sha256sum test_media.img; head -c 67108864 /dev/zero | sha256sum # compare with hash of 64 MiB of zeros
+3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351 test_media.img
+3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351 -
+$ grep -c -a "CONFIDENTIAL-MARKER-7F3A" test_media.img # marker search after Clear
+0
+$ debugfs -R "ls" test_media.img # file system check
+debugfs 1.47.0 (5-Feb-2023)
+debugfs: Bad magic number in super-block while trying to open test_media.img
+ls: Filesystem not open
+End: 2026-12-08 00:44:06 EET</code></pre>
+<p><strong>What the log shows.</strong> After an ordinary delete the marker text was still present in the raw image (2001 lines before and after the delete), so deleting a file is not sanitization. After the single-pass overwrite the marker count was 0, every byte read back as zero, and the SHA-256 of the image matched the SHA-256 of 64 MiB of zeros.</p>
+<h2 id="a4-s7">7. Verification and Validation</h2>
+<p>The standard asks for verification (did the technique complete without errors?) and validation (is the result good enough for this data?). A success message alone is not treated as proof that every remnant is unrecoverable.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Evidence</strong></th>
+<th><strong>Result on the test image</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool-reported completion</td>
+<td>dd finished with exit status 0.</td>
+</tr>
+<tr>
+<td>Device-level verification</td>
+<td>Not applicable to a disk image. For a physical device: identify and SMART output, and the secure-erase status.</td>
+</tr>
+<tr>
+<td>Read-back of all logical space</td>
+<td>cmp against /dev/zero reported only "EOF on test_media.img after byte 67108864", so all 67,108,864 bytes were zero.</td>
+</tr>
+<tr>
+<td>Hash comparison</td>
+<td>SHA-256 of the image equals the SHA-256 of 64 MiB of zeros (3b6a07d0...c421351).</td>
+</tr>
+<tr>
+<td>Search for known data</td>
+<td>Marker text found 2001 times before, 0 times after.</td>
+</tr>
+<tr>
+<td>File system state</td>
+<td>debugfs could not open the image (bad magic number in super-block): the file system is gone.</td>
+</tr>
+<tr>
+<td>Logs and error messages</td>
+<td>No errors in the log.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a4-limitations-of-the-verification">Limitations of the verification</h3>
+<ul>
+<li><p>A read-back through the normal interface sees only user-addressable space. It cannot see hidden or reallocated areas on a physical drive.</p></li>
+<li><p>On flash media, wear levelling and over-provisioning leave cells that a logical overwrite never reaches. This is why Purge is chosen for SSDs.</p></li>
+<li><p>Zeros read back from a device could be returned by the controller without the data being erased in the cells. Device-level commands and vendor evidence reduce that risk.</p></li>
+<li><p>The image has none of these features, so it shows the procedure but not the physical outcome.</p></li>
+</ul>
+<h3 id="a4-validation-decision">Validation decision</h3>
+<p>The verification results support the intended Clear outcome for the user-addressable bytes of the test image. Validation, the decision to approve or reject, belongs to the instructor or responsible authority and is recorded in the certificate.</p>
+<h2 id="a4-s8">8. Media Sanitization Certificate / Record</h2>
+<p>The record below documents the test in the format required by the handbook.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Entry</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record ID</td>
+<td>SAN-TEST-001</td>
+</tr>
+<tr>
+<td>Device Manufacturer</td>
+<td>Not applicable (file-backed disk image)</td>
+</tr>
+<tr>
+<td>Device Model</td>
+<td>test_media.img, ext4 file system</td>
+</tr>
+<tr>
+<td>Serial Number</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>Media Type</td>
+<td>Disk image (used in place of HDD, SSD or USB)</td>
+</tr>
+<tr>
+<td>Storage Capacity</td>
+<td>67,108,864 bytes (64 MiB)</td>
+</tr>
+<tr>
+<td>Data Classification</td>
+<td>Marker text</td>
+</tr>
+<tr>
+<td>Sanitization Method</td>
+<td>Clear</td>
+</tr>
+<tr>
+<td>Technique Used</td>
+<td>Single-pass overwrite of all bytes with zeros (dd conv=notrunc)</td>
+</tr>
+<tr>
+<td>Tool/Equipment</td>
+<td>GNU dd (coreutils 9.4), cmp, sha256sum, debugfs, on Linux x86_64</td>
+</tr>
+<tr>
+<td>Date and Time</td>
+<td>2026-12-08, 00:44:05 to 00:44:06 EET</td>
+</tr>
+<tr>
+<td>Verification Method</td>
+<td>Full read-back with cmp, SHA-256 comparison with a zero image, marker search</td>
+</tr>
+<tr>
+<td>Verification Result</td>
+<td>All 67,108,864 bytes read as zero; hashes equal; marker count 0; file system no longer recognised</td>
+</tr>
+<tr>
+<td>Final Disposition</td>
+<td>Reuse (test image only)</td>
+</tr>
+<tr>
+<td>Operator</td>
+<td>....................................</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Instructor or responsible authority: ....................................</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a4-s9">9. Conclusion</h2>
+<p>NIST SP 800-88 Rev. 2 chooses the sanitization method by the confidentiality of the data, then adjusts it to the media technology. Clear suits reusable media with low or moderate sensitivity. Purge, through cryptographic erase or device sanitize commands, suits flash media and more sensitive data. Destroy is the fallback when media cannot be sanitized reliably.</p>
+<p>The test showed the procedure end to end. A normal delete left the data in the image, a single-pass Clear removed it, and a full read-back, a hash comparison and a marker search verified the result. The test cannot prove the outcome on physical media, so physical media are outside the scope of this report.</p>
+<h2 id="a4-s10">10. References</h2>
+<ol type="1">
+<li><p>Chandramouli, R. and Hibbard, E. Guidelines for Media Sanitization, NIST SP 800-88 Rev. 2, 26 September 2025. https://csrc.nist.gov/pubs/sp/800/88/r2/final (DOI 10.6028/NIST.SP.800-88r2).</p></li>
+<li><p>NIST. SP 800-88 Rev. 2 Frequently Asked Questions. https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf</p></li>
+<li><p>NIST. Guidelines for Media Sanitization: NIST Publishes SP 800-88r2, announcement of 26 September 2025. https://content.govdelivery.com/accounts/USNIST/bulletins/3f42bf2</p></li>
+<li><p>Kissel, R. et al. Guidelines for Media Sanitization, NIST SP 800-88 Rev. 1, December 2014 (superseded).</p></li>
+<li><p>IEEE Std 2883, Standard for Sanitizing Storage, as referenced in NIST SP 800-88 Rev. 2.</p></li>
+<li><p>Faculty of Artificial Intelligence, Cybersecurity Department. Digital Forensics Student Activity Handbook, Activity 4.</p></li>
+</ol></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Hana Ahmed Elsherif</strong> · Cybersecurity, Faculty of Artificial Intelligence, ERU · Expected graduation 2027</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  var links = {}; document.querySelectorAll('[data-spy]').forEach(function (a) { links[a.dataset.spy] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); });
+          var on = links[e.target.id]; if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) {} }
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(links).forEach(function (k) { var el = document.getElementById(k); if (el) io.observe(el); });
+  }
+
+  var lb = document.getElementById('lightbox'), lbi = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+})();
+</script>
+
+</body></html>
